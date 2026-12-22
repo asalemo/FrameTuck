@@ -1,29 +1,35 @@
 # FrameTuck
 
-[English](README.en.md) · [Télécharger la version 1.25.0](https://github.com/asalemo/fremtok/releases/tag/v1.25.0) · [Historique](CHANGELOG.md)
+**Compress a folder of videos without guessing which files are worth converting.**
 
-FrameTuck est né d’un besoin simple. Mes vidéos prenaient trop de place sur mon serveur et je voulais pouvoir les compresser sans vérifier à la main des centaines de fichiers.
+[Download 1.25.1](https://github.com/asalemo/fremtok/releases/tag/v1.25.1) · [Getting started](START-HERE.md) · [Command line](CLI.md) · [Français](README.fr.md)
 
-L’application s’appuie sur FFmpeg. On peut déposer une vidéo ou un dossier, comparer plusieurs réglages sur des extraits et décider du gain d’espace qui justifie une conversion. Tout fonctionne en local, sans compte. La ligne de commande permet d’automatiser le même travail sur un serveur ou un NAS.
+I started FrameTuck because my video library was filling up my server. Re-encoding every file took hours, and some copies barely saved any space. I wanted to compare settings on a few scenes, set a minimum saving and leave the rest of the folder alone.
 
-## Premier essai sous Windows
+FrameTuck runs FFmpeg on your computer. Drop in a file or a folder, choose whether to include subfolders and compare presets before starting a batch. The desktop app and CLI share profiles. You can run scheduled jobs on a server without an account or a hosted service.
 
-1. Sur la [page de téléchargement](https://github.com/asalemo/fremtok/releases/latest), choisissez **Setup** pour installer l’application ou **Portable** pour l’essayer dans un dossier. Les deux versions sont pour Windows x64. L’archive **CLI** est destinée aux scripts.
-2. Ouvrez FrameTuck. Si le moteur vidéo manque, indiquez le dossier contenant [FFmpeg et FFprobe](https://ffmpeg.org/download.html). L’interface nécessite aussi WebView2.
-3. Déposez quelques vidéos, choisissez un profil et lancez une estimation. Vérifiez une scène en mouvement et les pistes audio avant de traiter tout le dossier.
+## Choose a download
 
-**Pour le premier lot, conservez les originaux.** Le remplacement définitif supprime la source sans copie de secours. Une sauvegarde sur le même disque consomme encore de la place.
+| Platform | Desktop | For scripts |
+| --- | --- | --- |
+| Windows x64 | [Setup](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-Windows-x64-Setup.exe) or [portable ZIP](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-Windows-x64-Portable.zip) | [CLI ZIP](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-Windows-x64-CLI.zip) |
+| Linux x64 (Ubuntu 24.04) | [Debian package](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-Linux-x64.deb) | [CLI tar.gz](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-Linux-x64-CLI.tar.gz) |
+| macOS (Apple Silicon) | [Disk image](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-macOS-arm64.dmg) | [CLI tar.gz](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-macOS-arm64-CLI.tar.gz) |
 
-## Quel encodeur choisir ?
+Install [FFmpeg and FFprobe](https://ffmpeg.org/download.html). Windows also needs WebView2. On macOS, use `brew install ffmpeg-full` for AV1 support. These builds have no publisher signature or Apple notarization. See the [installation guide](START-HERE.md) for requirements and checksums.
 
-Avec une carte NVIDIA et un GPU AMD compatibles, sélectionnez le mode double GPU, une qualité fixe et **Prédiction AMD**. La version 1.25 affiche pour chaque encodeur la taille prévue et le SSIM, un indice de ressemblance avec la source. Plus il est proche de 1, plus les images comparées se ressemblent.
+## Try a small batch
 
-FrameTuck compare trois extraits si les mesures locales de vidéos similaires ne suffisent pas. Une scène atypique ou du grain peuvent fausser l’estimation. Le résultat ne garantit ni un poids maximal ni une qualité uniforme.
+1. Choose two or three videos, including one with motion or grain. Start with **Balanced** and keep the originals.
+2. Estimate the savings. Set a minimum gain of 10% to skip small improvements.
+3. Convert the sample, then check playback, audio and subtitles. Copies go into `_FrameTuck`. Only expand to the full folder once the results look right.
 
-## Pour aller plus loin
+With NVIDIA and AMD together, constant-quality mode can estimate file size and SSIM separately for each encoder. FrameTuck uses local measurements from similar videos or compares three short samples. A score closer to 1 means the sampled frames look more like the reference. A brief sample can miss a difficult scene.
 
-- [Commandes, profils et automatisation](CLI.md)
-- [NAS, Docker et Raspberry Pi](docs/nas.md) · [Intel sous Linux](docs/linux-intel.md)
-- [Contribuer](CONTRIBUTING.md) · [Licence MIT](LICENSE) · [Composants tiers](THIRD-PARTY-NOTICES.txt)
+## Guides
 
-Le projet utilise Rust et Tauri. Cette publication fournit des exécutables Windows x64. Les autres plateformes nécessitent une compilation ou une image construite localement.
+- [Profiles, reports and automation](CLI.md) · [NAS, Docker and SSH](docs/nas.md)
+- [Intel on Linux](docs/linux-intel.md) · [Optional VMAF CUDA worker](docs/vmaf-cuda.md)
+- [Release notes](CHANGELOG.md) · [Build and test](VALIDATION.md) · [Contributing](CONTRIBUTING.md)
+
+[MIT license](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt)

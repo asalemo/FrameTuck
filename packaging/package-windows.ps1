@@ -22,9 +22,9 @@ foreach ($pair in @(@('FrameTuck.exe','target/release/squeeze-video.exe'),@('bin
 }
 $info=& .\bin\frametuck.exe check --json | ConvertFrom-Json
 if ($LASTEXITCODE -or $info.version -ne $version){throw 'CLI build or tools not ready'}
-$commandLine=@('bin/frametuck.exe','portable.ini.example','CLI.md','THIRD-PARTY-NOTICES.txt','LICENSE','examples/profiles/archive-96.json','examples/profiles/vmaf-92.json','docs/linux-intel.md','docs/nas.md')
+$commandLine=@('bin/frametuck.exe','portable.ini.example','CLI.md','THIRD-PARTY-NOTICES.txt','LICENSE','examples/profiles/archive-96.json','examples/profiles/vmaf-92.json','docs/linux-intel.md','docs/nas.md','docs/vmaf-cuda.md','CLI.fr.md','docs/nas.fr.md','docs/linux-intel.fr.md')
 if(Test-Path 'bin/frametuck-vmaf-cuda.exe'){$commandLine+=@('bin/frametuck-vmaf-cuda.exe','bin/VMAF-NOTICES.txt')}
-$application=$commandLine+@('FrameTuck.exe','START-HERE.md')
+$application=$commandLine+@('FrameTuck.exe','START-HERE.md','START-HERE.fr.md')
 $demos=@('Essayer le studio.cmd','Exemple/Dolomites/01 - Lac_Braies.mov','Exemple/Dolomites/02 - Lacets_du_col.mp4',
  'Exemple/Dolomites/03 - Forêt.mkv','Exemple/Dolomites/04 - Refuge.mov','Tester FrameTuck.cmd','Essai/01 - Mouvement.mp4',
  'Essai/Portrait/02 - Couleurs.mkv','Essai/03 - Mire compacte.mp4','Essai/04 - Pistes.mkv')
@@ -46,6 +46,14 @@ $project=@(
  'LICENSE'
  'portable.ini.example'
  'README.en.md'
+ 'README.fr.md'
+ 'CLI.fr.md'
+ 'START-HERE.fr.md'
+ 'VALIDATION.fr.md'
+ 'CHANGELOG.fr.md'
+ 'ROADMAP.fr.md'
+ 'docs/linux-intel.fr.md'
+ 'docs/nas.fr.md'
  'README.md'
  'ROADMAP.md'
  'START-HERE.md'

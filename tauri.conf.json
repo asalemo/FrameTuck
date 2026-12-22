@@ -1,6 +1,6 @@
 {
   "productName": "FrameTuck",
-  "version": "1.25.0",
+  "version": "1.25.1",
   "identifier": "local.squeeze.video",
   "build": {
     "frontendDist": "ui"
@@ -40,8 +40,8 @@
       "nsis": {
         "installMode": "currentUser",
         "languages": [
-          "French",
-          "English"
+          "English",
+          "French"
         ],
         "displayLanguageSelector": true
       }
