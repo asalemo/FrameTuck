@@ -36,7 +36,7 @@ try{
   assert.equal(cli(0,'check').portable,true)
   mkdirSync(join(dir,'FrameTuckData'))
   writeFileSync(join(dir,'FrameTuckData','profile-folder.json'),JSON.stringify(dir))
-  const profile=JSON.parse(readFileSync(new URL('../examples/profiles/archive-96.json',import.meta.url)))
+  const profile=JSON.parse(readFileSync(new URL('../docs/examples/profiles/archive-96.json',import.meta.url)))
   profile.name='Portrait'
   Object.assign(profile.options,{format:'mov',codec:'h264',engine:'cpu',threshold:0,minGain:-1})
   profile.options.transform.extra='-g 12 -bf 2 -refs 2'

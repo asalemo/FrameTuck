@@ -22,3 +22,9 @@ On Windows use `target/release/frametuck.exe`. Set `BROWSER_CHANNEL=chrome` to u
 Check the CLI separately with `cargo build --locked --release -p frametuck`. The native desktop build produces NSIS on Windows, a DEB on Linux and an app bundle and DMG on macOS. Packages are unsigned. The workflow tests dependencies with `squeeze-video --check` and also checks the CPU image on Linux.
 
 A successful workflow validates the tested builds and synthetic examples. It does not certify playback on every device or exercise the user's GPU. For performance comparisons, use the same material, an idle machine, matching output settings and independent quality checks. Report elapsed time, bytes and quality together.
+
+## Windows package checks
+
+Run `packaging/package-windows.ps1` from PowerShell 7 after staging the Windows binaries and installer. By default the script generates synthetic test clips inside a temporary folder. The source archive includes only the explicitly listed project files. Existing example and presentation assets enter the checksum manifest only when requested with `-MediaVersion` or `-FilmVersion`.
+
+The portable ZIP keeps `portable.ini.example` at its root. The source template and application icons live in `packaging/`. Example profiles live in `docs/examples/profiles/`.

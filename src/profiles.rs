@@ -411,10 +411,10 @@ pub fn resolve(name: &str, folder_override: Option<&Path>) -> Result<Options> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    const RAW: &str = include_str!("../examples/profiles/archive-96.json");
+    const RAW: &str = include_str!("../docs/examples/profiles/archive-96.json");
     #[test]
     fn vmaf_profile_round_trips() {
-        let text = include_str!("../examples/profiles/vmaf-92.json");
+        let text = include_str!("../docs/examples/profiles/vmaf-92.json");
         let p = Profile::parse(text).unwrap();
         let exported = serde_json::to_string(&p).unwrap();
         assert_eq!(

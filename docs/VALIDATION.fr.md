@@ -179,7 +179,7 @@ Exécuter `node tests/test-scan.mjs bin/frametuck.exe` sur Windows. Le test isol
 - Le test de la CLI compare les chargements par nom, chemin `.ftprofile` et ancien fichier JSON. Le test du studio couvre les contrôles de premier lancement, l’ajout et le retrait d’un dossier partagé, la préparation d’une commande et la sélection. La WebView native vérifie également le rejet d’un profil erroné et la génération d’une commande en mode copie avec un instantané isolé.
 - Un essai avec un répertoire de configuration temporaire a chargé **Archive 96** par son nom dans la CLI. Un second essai a utilisé le fichier de réglages créé dans la WebView pour compresser **01 - Mouvement.mp4** avec NVENC. Le décodage intégral de la copie a réussi et le SHA-256 de la source est resté identique.
 - Le paquet Windows est construit avec des chemins de compilation remappés. Le contrôle local recherche le nom de l’utilisateur, son dossier personnel et le répertoire du projet dans le portable, la CLI et le programme extrait de l’installateur. Les rapports d’activité JSON peuvent contenir des chemins locaux.
-- La [présentation HyperFrames](../packaging/film/README.md) utilise les quatre plans fixes de démonstration. La piste vidéo contient 900 images à 30 images/s en 1 920 × 1 080. Le son original est en AAC stéréo à 48 kHz. Le décodage complet du MP4 a réussi.
+- La présentation HyperFrames utilise les quatre plans fixes de démonstration. La piste vidéo contient 900 images à 30 images/s en 1 920 × 1 080. Le son original est en AAC stéréo à 48 kHz. Le décodage complet du MP4 a réussi.
 - Sur Windows, `cargo check` vérifie la CLI pour les deux cibles macOS. Les résultats Linux documentés concernent la 1.7. Aucun essai de la 1.8 sur un NAS ou sur un système macOS natif.
 
 ## Vérifications de la 1.7.0
@@ -192,14 +192,14 @@ Exécuter `node tests/test-scan.mjs bin/frametuck.exe` sur Windows. Le test isol
 
 ## Ajouts vérifiés pour la 1.6.0
 
-- [Parcours illustré](../design-qa.md). Le test initial sur la 1.5 revenait au premier fichier après le passage par la liste. La suite actuelle conserve l’identifiant, l’instant et l’aperçu. Elle vérifie aussi que le choix d’une autre vidéo dans la liste ne modifie pas les cases cochées.
+- Parcours illustré. Le test initial sur la 1.5 revenait au premier fichier après le passage par la liste. La suite actuelle conserve l’identifiant, l’instant et l’aperçu. Elle vérifie aussi que le choix d’une autre vidéo dans la liste ne modifie pas les cases cochées.
 - Le test d’interface ouvre les réglages, vérifie que le lecteur est utilisable, compare un deuxième profil et applique le résultat. Un compteur contrôle la réutilisation de la paire d’images lorsque la vidéo, la position et les paramètres sont identiques.
 - Le pont de test simule la sélection d’une destination et l’ouverture du dossier de sortie. Il vérifie la désactivation du remplacement en présence d’une destination personnalisée et le retour à la destination par défaut. Le gestionnaire de fichiers réel reste à vérifier sur chaque système.
 - La fenêtre native Windows vérifie le passage Studio → Liste → Studio, l’ouverture du comparateur avec un véritable échantillon FFmpeg et la lecture. Les tests de conversion et de restauration ont été rejoués sur les vidéos synthétiques. Le journal du dernier lot indique une copie et une vidéo écartée. 22,14 Mo et 21,1 Mio expriment le même gain potentiel arrondi dans deux unités différentes.
 
 ## Ajouts vérifiés pour la 1.5.0
 
-- [Comparaison visuelle de la 1.5](vision/side.png) sur le studio à 1 487 × 1 058, 1 200 × 800 et 920 × 620. Les captures utilisent des données simulées pour conserver la même composition. Les deux thèmes et les dix langues font partie des contrôles d’interface.
+- Comparaison visuelle de la 1.5 sur le studio à 1 487 × 1 058, 1 200 × 800 et 920 × 620. Les captures utilisent des données simulées pour conserver la même composition. Les deux thèmes et les dix langues font partie des contrôles d’interface.
 - Les tests du studio couvrent les vignettes, la sélection indépendante, les trois profils, le changement de position, l’invalidation d’une estimation, les paramètres de sortie, le retour à la file et le signalement d’une taille incorrecte.
 - Le test natif Windows utilise FFmpeg pour encoder un aperçu H.264 sur processeur, revenir à l’original et lire un extrait dans WebView2. La suite vérifie ensuite la comparaison de profils, l’encodage, le remplacement et la restauration dans un répertoire temporaire.
 - Les quatre vidéos du dossier Dolomites contiennent des images fixes. Elles servent à examiner l’interface et ne conviennent pas pour mesurer une compression représentative de vidéos en mouvement. Les essais de conversion utilisent les séquences synthétiques animées du dossier Essai.

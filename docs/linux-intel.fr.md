@@ -23,7 +23,7 @@ Chaque copie a été contrôlée avec FFprobe (codec, résolution, durée, son A
 
 - Avec `--target-size 2MB`, la sortie MP4 pèse 1 974 746 octets sous Quick Sync et 1 811 736 sous VA-API. Le mode automatique a choisi VA-API. Chaque fichier a été décodé intégralement.
 - Avec `--smart --min-ssim 0.96 --min-gain 20 --gpu auto`, le moteur a choisi VA-API et produit une copie plus petite de 8 372 807 octets.
-- Le [profil Archive 96](../examples/profiles/archive-96.json) a été accepté par le code d’import du studio, lu par la CLI Windows avec NVENC et transféré à l’identique sur Bazzite. Sous Linux, la CLI a utilisé VA-API. La vidéo obtenue a passé le décodage complet. Le choix du GPU est automatique et le transfert du fichier reste manuel.
+- Le [profil Archive 96](../docs/examples/profiles/archive-96.json) a été accepté par le code d’import du studio, lu par la CLI Windows avec NVENC et transféré à l’identique sur Bazzite. Sous Linux, la CLI a utilisé VA-API. La vidéo obtenue a passé le décodage complet. Le choix du GPU est automatique et le transfert du fichier reste manuel.
 - Les tests du catalogue Rust et la suite `tests/test-cli.mjs` avec `TEST_WATCH=1` ont réussi sous Linux. Ils couvrent notamment l’estimation, la récursivité, les erreurs, les profils importés, les copies existantes, la surveillance et la restauration octet par octet d’un original temporaire.
 
 ## Reproduire sur des médias synthétiques
@@ -51,7 +51,7 @@ for copy in "$work"/_FrameTuck/*.mkv; do
   ffmpeg -v error -nostdin -xerror -i "$copy" -map 0:v:0 -map 0:a -f null -
 done
 sha256sum -c "$work/source.sha256"
-"$ft" estimate "$work/source.mkv" --profile examples/profiles/archive-96.json
+"$ft" estimate "$work/source.mkv" --profile docs/examples/profiles/archive-96.json
 ```
 
 ## Conteneurs sous Podman
@@ -63,7 +63,7 @@ Essais avec Podman 6.2.1 sans privilèges sur Bazzite, avec le réseau désactiv
 | `Dockerfile` standard, Debian 12, FFmpeg 5.1.9 | Conversion CPU H.264 et SSIM réussis. L’image standard ne contient pas le pilote Intel. |
 | Debian 12 avec le pilote VA-API ajouté pour le diagnostic | Échecs VA-API et Quick Sync, encodeurs AV1 Intel absents. |
 | Debian 13, FFmpeg 7.1.6, pilote iHD 25.2.3 | Cinq combinaisons réussies. HEVC Quick Sync échoue aussi en appelant directement FFmpeg. |
-| [Dockerfile.intel](../Dockerfile.intel), Ubuntu 26.04, FFmpeg 8.0.1, pilote `intel-media-va-driver` | VA-API fonctionne pour les trois codecs, Quick Sync pour H.264 et AV1. Le mode auto choisit VA-API. HEVC Quick Sync renvoie `Invalid FrameType:0`. |
+| [packaging/Dockerfile.intel](../packaging/Dockerfile.intel), Ubuntu 26.04, FFmpeg 8.0.1, pilote `intel-media-va-driver` | VA-API fonctionne pour les trois codecs, Quick Sync pour H.264 et AV1. Le mode auto choisit VA-API. HEVC Quick Sync renvoie `Invalid FrameType:0`. |
 | Même image Ubuntu avec `intel-media-va-driver-non-free` en option | Les six combinaisons passent, y compris le décodage intégral avec audio. Le mode automatique avec SSIM choisit VA-API. |
 
 ### Construire et essayer la variante Intel
@@ -71,7 +71,7 @@ Essais avec Podman 6.2.1 sans privilèges sur Bazzite, avec le réseau désactiv
 Le pilote par défaut suffit aux trois codecs via VA-API sur ce PC. Pour reproduire le test complet avec les deux API, ajouter `--build-arg INTEL_DRIVER=intel-media-va-driver-non-free` à la commande de construction. Cette option installe la variante du dépôt Ubuntu dans l’image uniquement. Aucun pilote n’est livré dans la CLI.
 
 ```bash
-podman build -f Dockerfile.intel -t localhost/frametuck-intel:1.7 .
+podman build -f packaging/Dockerfile.intel -t localhost/frametuck-intel:1.7 .
 podman run --rm --network none localhost/frametuck-intel:1.7 check --json
 ```
 

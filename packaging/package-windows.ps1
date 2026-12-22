@@ -1,4 +1,4 @@
-# PowerShell 7. Run from a complete checkout with the media pack and local builds.
+# PowerShell 7. Run from a complete checkout with local builds and FFmpeg.
 # Package only explicitly listed files. Every ZIP entry is checked against its source.
 param([ValidatePattern('^\d+\.\d+\.\d+$')][string]$MediaVersion,[ValidatePattern('^\d+\.\d+\.\d+$')][string]$FilmVersion)
 $ErrorActionPreference='Stop'
@@ -22,12 +22,9 @@ foreach ($pair in @(@('FrameTuck.exe','target/release/squeeze-video.exe'),@('bin
 }
 $info=& .\bin\frametuck.exe check --json | ConvertFrom-Json
 if ($LASTEXITCODE -or $info.version -ne $version){throw 'CLI build or tools not ready'}
-$commandLine=@('bin/frametuck.exe','portable.ini.example','docs/CLI.md','THIRD-PARTY-NOTICES.txt','LICENSE','examples/profiles/archive-96.json','examples/profiles/vmaf-92.json','docs/linux-intel.md','docs/nas.md','docs/vmaf-cuda.md','docs/CLI.fr.md','docs/nas.fr.md','docs/linux-intel.fr.md')
+$commandLine=@('bin/frametuck.exe','portable.ini.example','docs/CLI.md','THIRD-PARTY-NOTICES.txt','LICENSE','docs/examples/profiles/archive-96.json','docs/examples/profiles/vmaf-92.json','docs/linux-intel.md','docs/nas.md','docs/vmaf-cuda.md','docs/CLI.fr.md','docs/nas.fr.md','docs/linux-intel.fr.md')
 if(Test-Path 'bin/frametuck-vmaf-cuda.exe'){$commandLine+=@('bin/frametuck-vmaf-cuda.exe','bin/VMAF-NOTICES.txt')}
 $application=$commandLine+@('FrameTuck.exe','docs/START-HERE.md','docs/START-HERE.fr.md')
-$demos=@('Essayer le studio.cmd','Exemple/Dolomites/01 - Lac_Braies.mov','Exemple/Dolomites/02 - Lacets_du_col.mp4',
- 'Exemple/Dolomites/03 - Forêt.mkv','Exemple/Dolomites/04 - Refuge.mov','Tester FrameTuck.cmd','Essai/01 - Mouvement.mp4',
- 'Essai/Portrait/02 - Couleurs.mkv','Essai/03 - Mire compacte.mp4','Essai/04 - Pistes.mkv')
 $project=@(
  '.dockerignore'
  '.github/ISSUE_TEMPLATE/bug_report.md'
@@ -41,7 +38,6 @@ $project=@(
  'Cargo.lock'
  'Cargo.toml'
  'Dockerfile'
- 'Dockerfile.intel'
  'LICENSE'
  'README.md'
  'THIRD-PARTY-NOTICES.txt'
@@ -59,30 +55,31 @@ $project=@(
  'docs/START-HERE.md'
  'docs/VALIDATION.fr.md'
  'docs/VALIDATION.md'
+ 'docs/examples/profiles/archive-96.json'
+ 'docs/examples/profiles/vmaf-92.json'
  'docs/linux-intel.fr.md'
  'docs/linux-intel.md'
  'docs/nas.fr.md'
  'docs/nas.md'
  'docs/vmaf-cuda.md'
- 'examples/profiles/archive-96.json'
- 'examples/profiles/vmaf-92.json'
- 'icons/128x128.png'
- 'icons/128x128@2x.png'
- 'icons/32x32.png'
- 'icons/icon.icns'
- 'icons/icon.ico'
- 'icons/icon.png'
- 'icons/mark.svg'
  'package-lock.json'
  'package.json'
+ 'packaging/Dockerfile.intel'
  'packaging/build.mjs'
  'packaging/check-installer.mjs'
  'packaging/demo.mjs'
+ 'packaging/icons/128x128.png'
+ 'packaging/icons/128x128@2x.png'
+ 'packaging/icons/32x32.png'
+ 'packaging/icons/icon.icns'
+ 'packaging/icons/icon.ico'
+ 'packaging/icons/icon.png'
+ 'packaging/icons/mark.svg'
  'packaging/notices.mjs'
  'packaging/package-windows.ps1'
+ 'packaging/portable.ini.example'
  'packaging/verify.ps1'
  'packaging/vmaf-cuda.c'
- 'portable.ini.example'
  'src/batch.rs'
  'src/lib.rs'
  'src/main.rs'
@@ -160,13 +157,17 @@ $project=@(
  'ui/watch.js'
  'ui/workflows.js'
 )
+function Get-PackageSource($entry) {
+ if ($entry -eq 'portable.ini.example') { return (Join-Path $root 'packaging/portable.ini.example') }
+ return (Join-Path $root $entry)
+}
 function New-VerifiedLocalArchive($name,$items){
  $path=Join-Path $root "releases/$name"
  $temp=Join-Path $root ("target/"+[guid]::NewGuid().ToString()+'.zip')
  $zip=[System.IO.Compression.ZipFile]::Open($temp,'Create')
  try {
   foreach($relative in $items){
-   $from=Join-Path $root $relative
+   $from=Get-PackageSource $relative
    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$from,$relative,[System.IO.Compression.CompressionLevel]::Fastest) | Out-Null
   }
  }finally{$zip.Dispose()}
@@ -176,7 +177,7 @@ function New-VerifiedLocalArchive($name,$items){
   foreach($item in $items){
    $entry=$zip.GetEntry($item)
    $stream=$entry.Open()
-   try{if((Get-FileHash -InputStream $stream).Hash -ne (Get-FileHash -LiteralPath (Join-Path $root $item)).Hash){throw "Mismatch $item"}}finally{$stream.Dispose()}
+   try{if((Get-FileHash -InputStream $stream).Hash -ne (Get-FileHash -LiteralPath (Get-PackageSource $item)).Hash){throw "Mismatch $item"}}finally{$stream.Dispose()}
   }
  }finally{$zip.Dispose()}
  if ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($path)) -ne (Join-Path $root 'releases')){throw 'Unexpected output path'}
@@ -186,14 +187,24 @@ function New-VerifiedLocalArchive($name,$items){
 New-VerifiedLocalArchive $cli $commandLine
 New-VerifiedLocalArchive $portable $application
 New-VerifiedLocalArchive $source $project
-if (!$MediaVersion){New-VerifiedLocalArchive $examples $demos}
-$lines=foreach($name in @($portable,$setup,$source,$cli,$examples,$video)){(Get-FileHash -LiteralPath (Join-Path 'releases' $name)).Hash.ToLowerInvariant()+'  '+$name}
+$artifacts=@($portable,$setup,$source,$cli)
+if ($MediaVersion) { $artifacts+=$examples }
+if ($FilmVersion) { $artifacts+=$video }
+$lines=foreach($name in $artifacts){(Get-FileHash -LiteralPath (Join-Path 'releases' $name)).Hash.ToLowerInvariant()+'  '+$name}
 $lines | Set-Content -LiteralPath "releases/SHA256SUMS-$version.txt" -Encoding ascii
 $lines
 $folder=Join-Path $root ('target/simulated portable '+[guid]::NewGuid().ToString())
 [System.IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $root "releases/$portable"),$folder)
 if(Test-Path (Join-Path $folder 'Essai')){throw 'Sample pack should be separate'}
-[System.IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $root "releases/$examples"),$folder)
+if ($MediaVersion) {
+ [System.IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $root "releases/$examples"),$folder)
+} else {
+ # Generate synthetic inputs in isolation, never read the user's media.
+ $scripts=New-Item -ItemType Directory -Path (Join-Path $folder 'packaging')
+ Copy-Item -LiteralPath 'packaging/demo.mjs' -Destination $scripts.FullName
+ node (Join-Path $scripts.FullName 'demo.mjs')
+ if ($LASTEXITCODE){throw 'Demo generation failed'}
+}
 $binary=Join-Path $folder 'FrameTuck.exe'
 & $binary --check | Out-Null
 if($LASTEXITCODE){throw "Portable --check $LASTEXITCODE"}

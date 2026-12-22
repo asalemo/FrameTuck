@@ -197,10 +197,10 @@ Ferme l’application et renomme `portable.ini.example` en `portable.ini` dans l
 
 ### Un profil sur deux ordinateurs
 
-Le fichier [Archive 96](../examples/profiles/archive-96.json) définit du HEVC en MKV avec un seuil SSIM de 0,96 sur les extraits et une réduction minimale de 20 %. Son moteur `auto` laisse chaque poste choisir un encodeur disponible. Le studio peut importer ce fichier et la CLI le lit directement.
+Le fichier [Archive 96](../docs/examples/profiles/archive-96.json) définit du HEVC en MKV avec un seuil SSIM de 0,96 sur les extraits et une réduction minimale de 20 %. Son moteur `auto` laisse chaque poste choisir un encodeur disponible. Le studio peut importer ce fichier et la CLI le lit directement.
 
 ```sh
-frametuck estimate film.mp4 --profile examples/profiles/archive-96.json
+frametuck estimate film.mp4 --profile docs/examples/profiles/archive-96.json
 ```
 
 Une importation copie le profil dans le studio local. Pour l’utiliser sur plusieurs postes, associe un dossier dans **… → Profils personnalisés**, puis utilise **Enregistrer dans le dossier**. Au démarrage, le studio lit les fichiers `.ftprofile` à la racine de ce dossier. **Actualiser** recharge la liste sans changer les réglages du lot. Sélectionne à nouveau le profil pour prendre en compte une modification. **Dissocier** conserve les fichiers sur le disque. La CLI relit le profil au démarrage de chaque commande.
@@ -210,7 +210,7 @@ frametuck estimate film.mp4 --profile "Archive 96" --profiles-dir /mnt/profils
 frametuck compress film.mp4 --profile /mnt/profils/archive.ftprofile --gpu auto
 ```
 
-- Pour essayer la première commande, copie `examples/profiles/archive-96.json` dans le dossier partagé en le renommant `archive.ftprofile`. Le nom de profil est celui du champ `name`. Un chemin explicite se termine par `.ftprofile` ou `.json`.
+- Pour essayer la première commande, copie `docs/examples/profiles/archive-96.json` dans le dossier partagé en le renommant `archive.ftprofile`. Le nom de profil est celui du champ `name`. Un chemin explicite se termine par `.ftprofile` ou `.json`.
 - Les douze identifiants intégrés sont réservés. Évite aussi un nom de profil partagé commençant par `--` ou se terminant par `.json` ou `.ftprofile`. Le chemin du fichier permet de le lire directement, même si son nom interne est réservé. Pour un autre nom, le dossier est choisi dans l’ordre `--profiles-dir`, variable d’environnement `FRAMETUCK_PROFILES`, puis dossier enregistré par le studio pour le même utilisateur. La variable d’environnement verrouille ce choix dans le studio. Sur un NAS, monte le dossier et passe son chemin **dans** le conteneur. Aucune synchronisation externe n’est lancée.
 - Un profil est un fichier JSON UTF-8 de 16 Kio maximum, de type `FrameTuck/1`. Le moteur vérifie les champs obligatoires, les valeurs et les combinaisons. Il refuse les clés inconnues ou répétées, y compris dans les réglages avancés. Le dossier accepte jusqu’à 512 fichiers de profil. Les noms en double, sans distinction de casse, sont écartés. Les autres profils valides restent utilisables. Les fichiers JSON ordinaires ne sont jamais découverts automatiquement.
 
@@ -295,7 +295,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
   frametuck:1.8 compress /input --output /output --recursive --smart --gpu cpu --json
 ```
 
-L’image utilise FFmpeg fourni par Debian. Elle n’embarque pas l’interface graphique. Avec la version 1.7, sa construction et une conversion sur CPU ont réussi avec Podman sous Bazzite. Docker Engine reste à vérifier. Pour les GPU Intel, voir les [essais sur Arc A770](linux-intel.md) et la variante facultative `Dockerfile.intel`.
+L’image utilise FFmpeg fourni par Debian. Elle n’embarque pas l’interface graphique. Avec la version 1.7, sa construction et une conversion sur CPU ont réussi avec Podman sous Bazzite. Docker Engine reste à vérifier. Pour les GPU Intel, voir les [essais sur Arc A770](linux-intel.md) et la variante facultative `packaging/Dockerfile.intel`.
 
 ## Compiler sans le studio
 

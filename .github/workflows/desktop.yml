@@ -81,7 +81,7 @@ jobs:
           stage="$RUNNER_TEMP/FrameTuck"
           mkdir -p "$stage/bin"
           install -m 755 target/release/frametuck "$stage/bin/"
-          cp -R LICENSE THIRD-PARTY-NOTICES.txt docs examples "$stage/"
+          cp -R LICENSE THIRD-PARTY-NOTICES.txt docs "$stage/"
           "$stage/bin/frametuck" --version
           tar -czf "target/FrameTuck-$version-$platform-CLI.tar.gz" -C "$RUNNER_TEMP" FrameTuck
       - uses: actions/upload-artifact@v4

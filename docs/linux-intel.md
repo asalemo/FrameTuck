@@ -16,7 +16,7 @@ The VA-API path uses `/dev/dri/renderD128`. Check your node before testing. Comp
 ## Podman
 
 ```sh
-podman build -f Dockerfile.intel -t localhost/frametuck-intel:1.25.1 .
+podman build -f packaging/Dockerfile.intel -t localhost/frametuck-intel:1.25.1 .
 podman run --rm --network none --device /dev/dri/renderD128 \
   localhost/frametuck-intel:1.25.1 check --probe --json
 ```
