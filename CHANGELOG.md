@@ -2,6 +2,19 @@
 
 [Detailed release history in French](docs/CHANGELOG.fr.md)
 
+## 1.26.0
+
+- Desktop setup now checks for FFmpeg and FFprobe, downloads missing tools from GitHub and verifies the archive before installation. You can retry or choose a local folder if setup fails.
+- Revised setup, update and troubleshooting messages in all ten interface languages.
+- The CLI and diagnostic checks remain offline during tool detection.
+
+## 1.25.2
+
+- Open a file or folder from the first-run guide. Select an extracted FFmpeg folder directly.
+- Compare file sizes in consistent decimal units across the desktop app. Batch summaries distinguish reduced file sizes from backups kept on disk.
+- Use the official repository for manual update checks by default. Custom repositories are still supported.
+- Revised French copy and translated additional error messages.
+
 ## 1.25.1
 
 - Linux x64 and macOS Apple Silicon desktop packages and CLI archives join the Windows downloads.

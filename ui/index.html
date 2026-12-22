@@ -39,8 +39,8 @@
     <div id="scanFeed" hidden><div><h2>Analyse en cours…</h2><p id="scanStats"></p><ol id="scanNames"></ol></div></div>
     <div id="welcome">
       <i class="glyph movie" aria-hidden="true"></i>
-      <h2 id="welcomeTitle">Dépose tes vidéos ici</h2>
-      <p id="welcomeNote">Une ou plusieurs vidéos, des dossiers ou les deux.</p>
+      <h2 id="welcomeTitle">Déposez vos vidéos ici</h2>
+      <p id="welcomeNote">Ajoutez des fichiers ou des dossiers. Les originaux sont conservés par défaut.</p>
       <div class="sources">
         <button id="welcomeFile"><i class="glyph movie"></i>Choisir une vidéo</button>
         <button id="welcomeFolder" class="accent"><i class="glyph folder"></i>Choisir un dossier</button>
@@ -107,7 +107,7 @@
 <div class="list" aria-label="Vidéos">
 <div id="empty">
 <i class="glyph movie art"></i>
-<h2 id="emptyTitle">Dépose tes vidéos ici</h2><p id="emptyText">Une ou plusieurs vidéos, des dossiers ou les deux.</p>
+<h2 id="emptyTitle">Déposez vos vidéos ici</h2><p id="emptyText">Ajoutez des fichiers ou des dossiers. Les originaux sont conservés par défaut.</p>
 <div class="sources"><button id="pickFile"><svg><use href="#play"/></svg>Choisir une vidéo</button><button id="pick" class="accent"><svg><use href="#folder"/></svg>Choisir un dossier</button></div>
 </div>
 <p id="noMatch" hidden>Aucun résultat pour ces filtres.</p><div id="rows"></div></div>
@@ -130,14 +130,14 @@
 <div class="sizeSettings"><label for="target">Taille par vidéo</label><input type="number" id="target" min="1" max="1000000" step="1" placeholder="Aucun"><select id="unit" aria-label="Unité"><option value="MB">Mo</option><option value="MiB">Mio</option></select></div>
 <label id="exactOption" hidden><input type="checkbox" id="exact"> Taille exacte MP4</label>
 <p id="exactHint" hidden>Réserve au maximum 5 % pour atteindre la taille exacte. Sinon, aucune copie.</p>
-<p id="rateNotice" hidden>Le débit cible remplace la qualité. Vérifie le résultat sur un extrait.</p>
+<p id="rateNotice" hidden>Le débit cible remplace la qualité. Vérifiez le résultat sur un extrait.</p>
 
 </div>
 <div id="trackSettings" class="settings" hidden>
 <label>Pistes audio<select id="audio"><option value="all">Toutes</option><option value="first">Première piste</option><option value="none">Sans audio</option></select></label>
 <label>Format audio<select id="sound"><option value="copy">Copie sans perte</option><option value="aac128">AAC · 128 kb/s · Stéréo</option><option value="aac192">AAC · 192 kb/s · Stéréo</option><option value="opus128">Opus · 128 kb/s · 2.0</option><option value="opus192">Opus · 192 kb/s · 2.0</option></select></label>
 <label>Sous-titres<select id="subtitles"><option value="all">Tous</option><option value="forced">Forcés uniquement</option><option value="first">Première piste</option><option value="none">Sans sous-titres</option></select></label>
-<p>Ces réglages s’appliquent à toutes les vidéos sélectionnées. Pour extraire une piste, ouvre la vidéo dans la liste.</p>
+<p>Ces réglages s’appliquent à toutes les vidéos sélectionnées. Pour extraire une piste, ouvrez la vidéo dans la liste.</p>
 <p>En MP4, les sous-titres texte sont convertis et peuvent perdre leur mise en forme. Les sous-titres image nécessitent le MKV.</p>
 </div>
 <details id="automation"><summary>Paramètres de conversion</summary>
@@ -197,7 +197,7 @@
 <div id="delivery"><button id="safety" class="plain"><i class="glyph protect"></i><span>Originaux conservés</span></button></div>
 <div class="info"><strong id="summary">Aucune sélection</strong><div role="status" id="status">Prêt pour l’analyse</div><small id="sensorInfo" hidden aria-live="off"></small><progress max="100" value="0" hidden></progress></div><button id="retry" hidden>Réessayer les échecs</button><button id="estimate" disabled title="Analyser des extraits de la sélection sans créer de copies">Estimer</button><button class="accent" id="start" disabled>Compresser</button><button id="pause" hidden>Pause</button><button id="stop" hidden>Arrêter</button></footer>
 <div id="studioToast" hidden></div>
-<div id="dropZone" hidden>Dépose tes vidéos ici</div>
+<div id="dropZone" hidden>Déposez vos vidéos ici</div>
 <dialog id="panel" aria-labelledby="heading">
 <div class="split"><h2 id="heading"></h2><button id="close" aria-label="Fermer">Fermer</button></div>
 <div id="details"></div>

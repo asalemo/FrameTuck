@@ -111,14 +111,14 @@ async function reviewBatch(){
   for(const disk of space){
     element('small',(Array.isArray(disk.path)?disk.path.join(' · '):disk.path)+' · '+t('Espace libre')+' '+(disk.free==null?'?':bytes(disk.free))+' · '+t('Espace nécessaire estimé')+' '+bytes(disk.budget),$('details'),disk.free==null||disk.free<disk.budget?'warning':'')
   }
-  if(low)element('p',t('Vérifie l’espace disponible avant de continuer.'),$('details'),'warning')
+  if(low)element('p',t('Vérifiez l’espace disponible avant de continuer.'),$('details'),'warning')
   if($('sleepAfter').checked)element('p',t('Mettre en veille après la conversion')+' · 60 s',$('details'),'warning')
   if($('shutdown').checked)element('p',t('Éteindre après la conversion')+' · 60 s',$('details'),'warning')
   element('p',profileSummary(opts))
   if(!replacing)element('small',t('Dossier de sortie')+' · '+outputPath(output))
   if(opts.transform.crop)element('p',t('Le recadrage coupe les bords de l’image.'),$('details'),'warning')
   if(opts.transform.exact)element('p',t('Réserve au maximum 5 % pour atteindre la taille exacte. Sinon, aucune copie.'),$('details'),'warning')
-  if(opts.target)element('p',t('Le débit cible remplace la qualité. Vérifie le résultat sur un extrait.'))
+  if(opts.target)element('p',t('Le débit cible remplace la qualité. Vérifiez le résultat sur un extrait.'))
   if(results.some(e=>e.risk))element('strong',t('Risque de perte de qualité'))
   const unsafe=results.filter(riskItem)
   if(unsafe.length){

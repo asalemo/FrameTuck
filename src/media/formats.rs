@@ -82,12 +82,12 @@ impl Options {
             }
         } else if v.picture.ten_bit {
             if self.codec == "h264" || (!v.picture.params().is_empty() && self.codec != "hevc") {
-                return Err("Source 10 bits · utilise H.265 ou le remux".into());
+                return Err("Source 10 bits · utilisez H.265 ou le remux".into());
             }
             if v.picture.hdr() || !v.picture.params().is_empty() || self.engine == "auto" {
                 modes.retain(|m| *m == "cpu");
                 if modes.is_empty() {
-                    return Err("HDR · utilise Automatique ou CPU".into());
+                    return Err("HDR · utilisez Automatique ou CPU".into());
                 }
             }
         }

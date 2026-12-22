@@ -1,4 +1,5 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
+mod engine;
 mod queue;
 mod services;
 use frametuck_core::{batch, media, profiles, source, system, watch};
@@ -375,7 +376,7 @@ async fn advise(ids: Vec<usize>, profiles: Vec<Options>, on_event: Channel<Value
                 if stopped(){return Ok(true)}
                 let impact = options.impact(video,id);
                 let result = if impact["audit"]["blocked"] == true {
-                    json!({"error":"Sous-titres image incompatibles avec MP4. Utilise MKV ou retire ces pistes."})
+                    json!({"error":"Sous-titres image incompatibles avec MP4. Utilisez MKV ou retirez ces pistes."})
                 } else {
                     estimate(video,options,None,&stopped,|_,_|{}).unwrap_or_else(|e|json!({"error":e}))
                 };
@@ -808,7 +809,7 @@ fn desktop_runtime() -> Result<Value> {
     });
     let mut info = match restored {
         Some(info) => info,
-        None => runtime_check()?,
+        None => runtime_check().or_else(|e| engine::cached().ok_or(e))?,
     };
     info["portable"] = json!(profiles::portable_dir().is_some());
     info["remembered"] = json!(saved_tools().is_some());
@@ -831,7 +832,9 @@ async fn configure_tools(window: tauri::Window, reset: bool, remember: bool) -> 
         }
         let base = PathBuf::from(path);
         let old = tool_directory()?;
-        let mut info = select_tools(Some(base.clone()))?;
+        let mut info = select_tools(Some(base))?;
+        let base = tool_directory()?.ok_or("FFmpeg + FFprobe")?;
+        info["remembered"] = json!(remember);
         info["portable"] = json!(profiles::portable_dir().is_some());
         if remember || saved_tools().is_some() {
             let saved = tools_file()
@@ -985,6 +988,7 @@ fn main() {
     let builder = builder.invoke_handler(tauri::generate_handler![
         choose,
         ui_language,
+        engine::install_engine,
         services::download_tools,
         services::health_report,
         services::check_release,
@@ -1035,6 +1039,7 @@ fn main() {
     let builder = builder.invoke_handler(tauri::generate_handler![
         choose,
         ui_language,
+        engine::install_engine,
         services::download_tools,
         services::health_report,
         services::check_release,

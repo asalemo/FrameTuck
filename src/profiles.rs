@@ -325,7 +325,7 @@ fn shared_name(name: &str) -> Result<()> {
         || lower.ends_with(".json")
         || lower.ends_with(".ftprofile")
     {
-        return Err(format!("{name} · Nom réservé. Choisis un nom unique."));
+        return Err(format!("{name} · Nom réservé. Choisissez un nom unique."));
     }
     Ok(())
 }
@@ -348,7 +348,7 @@ impl Catalog {
     pub fn add(&self, dir: &Path, profile: &Profile) -> Result<()> {
         self.check_capacity()?;
         if self.names.contains(&profile.name.to_lowercase()) {
-            return Err("Choisis un nom unique.".into());
+            return Err("Choisissez un nom unique.".into());
         }
         profile.save(dir, false)?;
         Ok(())
@@ -376,7 +376,7 @@ pub fn catalog(dir: &Path) -> Result<Catalog> {
             Ok(p) => {
                 ambiguous.insert(p.name.to_lowercase());
                 c.errors
-                    .push(format!("{} · Choisis un nom unique.", p.name));
+                    .push(format!("{} · Choisissez un nom unique.", p.name));
             }
             Err(e) => c.errors.push(format!(
                 "{} · {e}",

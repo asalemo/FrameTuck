@@ -196,7 +196,7 @@ fn choose_unix(file: bool) -> Result<String> {
         }
         picker.output()
     };
-    let out = result.map_err(|_| "Sélecteur indisponible. Saisis le chemin du dossier.")?;
+    let out = result.map_err(|_| "Sélecteur indisponible. Saisissez le chemin du dossier.")?;
     Ok(String::from_utf8(out.stdout)
         .map_err(err)?
         .trim_end_matches(['\r', '\n'])

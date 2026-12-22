@@ -61,7 +61,7 @@ function showHistory(){
     if(job.output)element('small',t('Dossier de sortie')+' · '+outputPath(job.output),info)
     element('small',new Date(job.at).toLocaleString(locale)+' · '+(job.recovered?t('Sauvegardes'):profileSummary(job.options)),info)
     if(job.replace)element('small',t(job.permanent?'Remplacer définitivement':'Remplacer avec sauvegarde'),info)
-    element('small',quantity(job.copies,job.replace?' fichier(s)':' copie(s) · ')+(job.replace?' · ':'')+bytes(job.saved)+t(' de gain · ')+quantity(job.pending.length,' restant(s) · ')+quantity(job.failures,' erreur(s)'),info)
+    element('small',quantity(job.copies,job.replace?' fichier(s)':' copie(s) · ')+(job.replace?' · ':'')+sizeChange(job.saved||0)+' · '+quantity(job.pending.length,' restant(s) · ')+quantity(job.failures,' erreur(s)'),info)
     if(job.audits?.length){
       const recorded=element('details','',info,'backups')
       element('summary',t('Changements constatés')+' · '+job.audits.length,recorded)
@@ -121,7 +121,7 @@ async function restoreJob(job,onlyErrors=false){
   manualOrder()
   refresh()
   const n=selected().length
-  status(quantity(n,' fichier(s) restauré(s) · ')+(remain.size-n)+t(' absent(s), modifié(s) ou non analysé(s). ')+(n?t('Clique sur Compresser pour reprendre.'):''))
+  status(quantity(n,' fichier(s) restauré(s) · ')+quantity(remain.size-n,' absent(s), modifié(s) ou non analysé(s). ')+(n?t('Cliquez sur Compresser pour reprendre.'):''))
 }
 function createSession(items,opts,replace=false){
   const previous=sessions.find(job=>job.key===resumeKey)

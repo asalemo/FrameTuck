@@ -265,17 +265,39 @@ pub fn clear_tool_directory() -> Result<()> {
     *TOOL_DIR.lock().map_err(err)? = None;
     Ok(())
 }
-pub fn select_tools(base: Option<PathBuf>) -> Result<Value> {
-    if let Some(ref path) = base
-        && (!path.is_absolute()
-            || ["ffmpeg", "ffprobe"].iter().any(|name| {
-                !path
-                    .join(format!("{name}{}", std::env::consts::EXE_SUFFIX))
+fn resolve_tools(base: PathBuf) -> Result<PathBuf> {
+    let bin = base.join("bin");
+    if base.is_absolute() {
+        for dir in [base, bin] {
+            if ["ffmpeg", "ffprobe"].iter().all(|name| {
+                dir.join(format!("{name}{}", std::env::consts::EXE_SUFFIX))
                     .is_file()
-            }))
-    {
-        return Err("FFmpeg + FFprobe".into());
+            }) {
+                return Ok(dir);
+            }
+        }
     }
+    Err("FFmpeg + FFprobe".into())
+}
+#[test]
+fn tools_must_share_one_directory() {
+    let root = tempfile::tempdir().unwrap();
+    let dir = root.path();
+    let bin = dir.join("bin");
+    fs::create_dir(&bin).unwrap();
+    let add = |p: &Path, n: &str| {
+        fs::write(p.join(format!("{n}{}", std::env::consts::EXE_SUFFIX)), []).unwrap()
+    };
+    add(dir, "ffmpeg");
+    add(&bin, "ffprobe");
+    assert!(resolve_tools(dir.into()).is_err());
+    add(&bin, "ffmpeg");
+    assert_eq!(resolve_tools(dir.into()).unwrap(), bin);
+    add(dir, "ffprobe");
+    assert_eq!(resolve_tools(dir.into()).unwrap(), dir);
+}
+pub fn select_tools(base: Option<PathBuf>) -> Result<Value> {
+    let base = base.map(resolve_tools).transpose()?;
     let old = std::mem::replace(&mut *TOOL_DIR.lock().map_err(err)?, base);
     let result = runtime_check();
     if result.is_err() {
@@ -492,7 +514,7 @@ pub fn validate_root(root: &Path) -> Result<()> {
             .any(|c| generated(c.as_os_str()))
         || root.components().any(|c| generated(c.as_os_str()))
     {
-        return Err("Choisis un dossier source valide".into());
+        return Err("Choisissez un dossier source valide".into());
     }
     Ok(())
 }

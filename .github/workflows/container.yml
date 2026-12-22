@@ -1,6 +1,11 @@
 name: Build multi-platform container
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Dockerfile', '.dockerignore', 'Cargo.*', 'src/**', 'cli/**', '.github/workflows/container.yml']
+  pull_request:
+    paths: ['Dockerfile', '.dockerignore', 'Cargo.*', 'src/**', 'cli/**', '.github/workflows/container.yml']
 permissions:
   contents: read
 jobs:

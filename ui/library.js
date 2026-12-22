@@ -84,7 +84,7 @@ function showStats(){
   for(const [label,value] of [[t('Compatibles'),videos.length],[t('Taille cumulée'),bytes(size)],[t('Durée totale'),duration(seconds)]]){
     element('strong',value,element('div',label,group))
   }
-  element('p',(catalog.length-videos.length)+t(' exclusion(s) · ')+videos.filter(v=>v.recommended).length+t(' conseillée(s) · Calcul sur le dossier complet, hors copies.'))
+  element('p',quantity(catalog.length-videos.length,' exclusion(s) · ')+quantity(videos.filter(v=>v.recommended).length,' conseillée(s) · Calcul sur le dossier complet, hors copies.'))
   element('h3',t('Répartition du volume par codec'))
   const codecs=new Map()
   for(const v of videos)codecs.set(v.codec,(codecs.get(v.codec)||0)+v.size)

@@ -1,0 +1,30 @@
+name: Check documentation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --max-retries 3 --accept 200..=299,429
+            --exclude '^https://github.com/asalemo/FrameTuck/releases/(download|tag)/v'
+            README.md docs/README.fr.md SECURITY.md
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Match README downloads to package version
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          v = json.loads(Path('package.json').read_text())['version']
+          text = Path('README.md').read_text()
+          urls = re.findall(r'https://github.com/asalemo/FrameTuck/releases/download/[^)]+', text)
+          assert len(set(urls)) == 7
+          for url in urls:
+              assert f'/download/v{v}/FrameTuck-{v}-' in url
+          PY

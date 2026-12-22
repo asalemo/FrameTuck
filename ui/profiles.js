@@ -181,7 +181,7 @@ function manageProfiles(){
   submit.onclick=()=>{
     const name=field.value.trim()
     if(!name||profiles.some(p=>normalize(p.name)===normalize(name))){
-      field.setCustomValidity(t('Choisis un nom unique.'));field.reportValidity();return
+      field.setCustomValidity(t('Choisissez un nom unique.'));field.reportValidity();return
     }
     if(storeProfiles([...profiles,{name,options:options()}])){
       $('preset').value=String(profiles.length-1)
@@ -225,7 +225,7 @@ function clearEstimates(){
     state.textContent=video.recommended?t('Conseillé'):t('Sur demande')
     changed=true
   }
-  if(changed)status(t('Réglages modifiés. Relance une estimation pour actualiser les résultats.'))
+  if(changed)status(t('Réglages modifiés. Relancez une estimation pour actualiser les résultats.'))
 }
 function setupProfiles(){
   for(const name of ['video','track','advanced']){

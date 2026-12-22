@@ -15,5 +15,5 @@
     "@tauri-apps/cli": "2.13.0",
     "playwright-core": "1.66.0"
   },
-  "version": "1.25.1"
+  "version": "1.26.0"
 }

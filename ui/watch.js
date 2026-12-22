@@ -49,7 +49,7 @@ async function pollWatch(){
     current.count+=files.length
     watchLabel()
     showLibrary()
-    status(files.length+' '+t('nouveau(x) fichier(s)'))
+    status(quantity(files.length,'nouveau(x) fichier(s)'))
   }catch(e){disarmWatch();status(t(String(e)));sendNotice(t('À vérifier')+' · '+t('Surveillance désactivée.'))}
   finally{clearTimeout(slow);lock(false)}
   if(current===watchMode&&current.auto&&incoming.length){
@@ -69,7 +69,7 @@ function setupWatch(){
     element('p',t('Pendant cette session, les nouveaux fichiers sont ajoutés après deux contrôles de stabilité. Les vidéos déjà présentes restent inchangées.'))
     element('small',profileSummary(opts))
     element('small',t('Dossier de sortie')+' · '+outputPath(output))
-    if(opts.target)element('p',t('Le débit cible remplace la qualité. Vérifie le résultat sur un extrait.'))
+    if(opts.target)element('p',t('Le débit cible remplace la qualité. Vérifiez le résultat sur un extrait.'))
     if(opts.transform.crop)element('p',t('Le recadrage coupe les bords de l’image.'))
     const label=element('label','',$('details'),'watchChoice')
     const checkbox=element('input','',label)

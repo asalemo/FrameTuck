@@ -38,11 +38,20 @@ async function diagnosticReport(){
 }
 function updatePanel(){
   panel(t('Mises à jour'))
-  element('p',t('Seule une vérification manuelle contacte GitHub. Aucune installation automatique.'))
-  const label=element('label',t('Dépôt GitHub'))
+  element('p',t('FrameTuck recherche les mises à jour à votre demande. Vous choisissez quand les installer.'))
+  const source=element('details','')
+  element('summary',t('Avancé'),source)
+  const label=element('label',t('Dépôt GitHub'),source)
   const repo=element('input','',label)
-  repo.type='text';repo.id='repository';repo.placeholder='asalemo/fremtok';repo.autocomplete='off'
-  try{repo.value=localStorage.getItem('frametuck.repository')||''}catch{}
+  repo.type='text';repo.id='repository';repo.placeholder='asalemo/FrameTuck';repo.autocomplete='off'
+  repo.value=repo.placeholder
+  repo.dir='ltr'
+  try{repo.value=localStorage.getItem('frametuck.repository')||repo.placeholder}catch{}
+  if(repo.value.trim().toLowerCase()==='asalemo/fremtok'){
+    repo.value=repo.placeholder
+    try{localStorage.removeItem('frametuck.repository')}catch{}
+  }
+  source.open=repo.value!==repo.placeholder
   const check=element('button',t('Vérifier la version'),$('details'),'accent')
   check.id='checkRelease'
   const result=element('div','')
@@ -60,7 +69,7 @@ function updatePanel(){
       const data=await invoke('check_release',{repo:name})
       try{localStorage.setItem('frametuck.repository',name)}catch{}
       result.textContent=''
-      element('p',t(data.available?'Nouvelle version':'À jour')+' · '+data.installed+' → '+data.latest,result)
+      element('p',t(data.available?'Nouvelle version':'À jour')+' · '+data.installed+(data.available?' → '+data.latest:''),result)
       if(data.available){
         const open=element('button',t('Ouvrir sur GitHub'),result)
         open.id='openRelease'

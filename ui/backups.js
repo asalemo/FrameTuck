@@ -12,7 +12,7 @@ function diskSummary(job,parent,now){
     stat('Originaux',bytes(job.sourceBytes))
     stat('Conversions',bytes(job.sourceBytes-job.saved))
   }
-  stat('Gain potentiel',bytes(job.saved))
+  stat(job.saved<0?'Augmentation de taille':'Réduction de taille',bytes(Math.abs(job.saved)))
   for(const start of job.spaceBefore||[]){
     const end=job.spaceAfter?.find(d=>d.volume===start.volume)
     const current=now.get(start.volume)

@@ -26,9 +26,16 @@ $commandLine=@('bin/frametuck.exe','portable.ini.example','docs/CLI.md','THIRD-P
 if(Test-Path 'bin/frametuck-vmaf-cuda.exe'){$commandLine+=@('bin/frametuck-vmaf-cuda.exe','bin/VMAF-NOTICES.txt')}
 $application=$commandLine+@('FrameTuck.exe','docs/START-HERE.md','docs/START-HERE.fr.md')
 $project=@(
+ '.github/dependabot.yml'
+ '.github/workflows/docs.yml'
+ 'SECURITY.md'
+ 'docs/PRIVACY.md'
+ 'docs/assets/frametuck.svg'
+ 'docs/assets/desktop.png'
+ 'packaging/release.py'
  '.dockerignore'
- '.github/ISSUE_TEMPLATE/bug_report.md'
- '.github/ISSUE_TEMPLATE/feature_request.md'
+ '.github/ISSUE_TEMPLATE/bug_report.yml'
+ '.github/ISSUE_TEMPLATE/feature_request.yml'
  '.github/pull_request_template.md'
  '.github/workflows/container.yml'
  '.github/workflows/desktop.yml'
@@ -81,6 +88,7 @@ $project=@(
  'packaging/verify.ps1'
  'packaging/vmaf-cuda.c'
  'src/batch.rs'
+ 'src/engine.rs'
  'src/lib.rs'
  'src/main.rs'
  'src/media.rs'

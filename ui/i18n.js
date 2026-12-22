@@ -80,8 +80,8 @@ function setupLanguage(){
     if(catalog.length)filterLibrary()
     else {
       $('total').textContent='0'+t(' fichiers')
-      $('emptyTitle').textContent=t(scanned?'Aucune vidéo trouvée':'Dépose tes vidéos ici')
-      $('emptyText').textContent=t(scanned?'Vérifie le chemin ou choisis un autre dossier.':'Une ou plusieurs vidéos, des dossiers ou les deux.')
+      $('emptyTitle').textContent=t(scanned?'Aucune vidéo trouvée':'Déposez vos vidéos ici')
+      $('emptyText').textContent=t(scanned?'Vérifiez le chemin ou choisissez un autre dossier.':'Ajoutez des fichiers ou des dossiers. Les originaux sont conservés par défaut.')
     }
     status(t(scanned?(scanComplete?'Analyse terminée':'Analyse interrompue'):'Prêt pour l’analyse'))
     refresh()
@@ -93,8 +93,13 @@ function setupLanguage(){
   }).catch(()=>{})
 }
 
+const singularLabels={
+ ' fichier(s)':' fichier',' extrait(s)':' extrait',' erreur(s)':' erreur',
+ ' copie(s) · ':' copie · ',' lot(s) à reprendre':' lot à reprendre',
+ 'nouveau(x) fichier(s)':'nouveau fichier'
+}
 function quantity(n,key){
- const suffix=t(key)
- if(locale!=='fr')return n+suffix
- return n+suffix.replaceAll('(s)',n>1?'s':'')
+ const suffix=t(n===1&&Object.hasOwn(singularLabels,key)?singularLabels[key]:key)
+ const label=locale==='fr'?suffix.replaceAll('(s)',n>1?'s':'').replaceAll('(x)',n>1?'x':''):suffix
+ return new Intl.NumberFormat(locale).format(n)+(key==='nouveau(x) fichier(s)'?' ':'')+label
 }

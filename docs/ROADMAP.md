@@ -2,6 +2,12 @@
 
 FrameTuck focuses on local batch video compression. The desktop and command-line interfaces should agree on profile behavior, file safety and quality checks.
 
+## Next checks
+
+- Validate first-launch setup on clean Windows, Linux and macOS machines, including offline recovery.
+- Verify Intel, AMD and NVIDIA encoding separately from CPU fallback on the same inputs.
+- Test restoring interrupted jobs on network shares before expanding NAS automation.
+
 ## Areas for further testing
 
 - Resume large queues after interruptions without repeating completed work.

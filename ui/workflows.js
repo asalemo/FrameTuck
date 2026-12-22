@@ -149,9 +149,9 @@ async function setupGuide(){
   panel(t('Premiers pas'))
   const area=element('div','',$('details'),'firstGuide')
   const steps=[
-    ['Choisir une vidéo','Dépose une vidéo ou un dossier dans le studio.'],
-    ['Estimer','Vérifie le gain de place avant de lancer le lot.'],
-    ['Comparer','Regarde un extrait, puis compresse une copie.']
+    ['Choisir une vidéo','Commencez par une vidéo pour tester vos réglages.'],
+    ['Estimer','Estimez la taille des copies avant la conversion.'],
+    ['Comparer','Comparez un extrait à l’original, puis lancez la compression.']
   ]
   for(const [index,[name,detail]] of steps.entries()){
     const step=element('div','',area,'guideStep')
@@ -165,12 +165,24 @@ async function setupGuide(){
   test.id='setupHardware'
   test.disabled=options().codec==='copy'
   test.onclick=()=>{$('panel').close();inspectHardware()}
-  const done=element('button',t('Terminé'),row,'accent')
+  const done=element('button',t('Terminé'),row,scanned?'accent':'link')
   done.id='setupDone'
-  done.onclick=()=>{
+  const dismissGuide=()=>{
     try{localStorage.setItem('frametuck.guide','1')}catch{}
     $('firstRun').hidden=true
-    $('panel').close()
+  }
+  done.onclick=()=>{dismissGuide();$('panel').close()}
+  if(!scanned&&!busy&&!watchMode){
+    for(const [id,key,file] of [['setupFile','Choisir une vidéo',true],['setupFolder','Choisir un dossier',false]]){
+      const button=element('button',t(key),row,file?'':'accent')
+      button.id=id
+      button.onclick=async()=>{
+        $('panel').close()
+        await pick(file)
+        if(scanned)dismissGuide()
+        else if(!$('panel').open&&!busy)await setupGuide()
+      }
+    }
   }
 }
 function setupWorkflows(){

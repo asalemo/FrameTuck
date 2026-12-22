@@ -1,6 +1,6 @@
 {
   "productName": "FrameTuck",
-  "version": "1.25.1",
+  "version": "1.26.0",
   "identifier": "local.squeeze.video",
   "build": {
     "frontendDist": "ui"

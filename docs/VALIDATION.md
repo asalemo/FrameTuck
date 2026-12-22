@@ -1,6 +1,6 @@
 # Build and validation
 
-[Historical measurements in French](VALIDATION.fr.md) · [GitHub Actions](https://github.com/asalemo/fremtok/actions/workflows/desktop.yml)
+[Historical measurements in French](VALIDATION.fr.md) · [GitHub Actions](https://github.com/asalemo/FrameTuck/actions/workflows/desktop.yml)
 
 Use stable Rust with rustfmt and Clippy, Node.js 22, npm, FFmpeg and FFprobe. The desktop app needs the Tauri v2 build dependencies for your platform. On macOS install Homebrew `ffmpeg-full` and put its bin directory first on PATH. The test suite uses CPU AV1 encoding. See the [workflow](../.github/workflows/desktop.yml) for Linux packages and exact build commands.
 

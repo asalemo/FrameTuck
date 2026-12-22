@@ -4,12 +4,7 @@ const rows = new Map()
 const progress = document.querySelector('footer progress')
 let explicitPaths=null,output=null,filesMode=false
 let busy = false, scanComplete = false, scanned = '', count = 0
-const bytes = n => {
-  const size=Math.abs(n)
-  if(size>=2**30)return (n/2**30).toFixed(2)+t(' Gio')
-  if(!size||size>=2**17)return (n/2**20).toFixed(1)+t(' Mio')
-  return size<1024?n+' B':(n/1024).toFixed(1)+' KiB'
-}
+const bytes = n => studioSize(n)
 const selected = () => visibleRows().filter(r => r.box.checked)
 function status(text){ $('status').textContent = storageWarning ? text+' · '+storageWarning : text;studioNotice($('status').textContent) }
 let spaceTimer,spaceRevision=0
@@ -192,14 +187,14 @@ async function scan(paths=explicitPaths||[$('path').value],filesOnly=!!explicitP
     scanned=$('path').value
     scanComplete=!stopped
     showLibrary()
-    status((stopped?t('Analyse interrompue'):t('Analyse terminée'))+' · '+quantity(rows.size,' compatible(s) · ')+(count-rows.size)+t(' exclu(s)')+' · '+t('En cache')+' '+hits+' · '+((performance.now()-scanStart)/1000).toFixed(1)+' s')
+    status((stopped?t('Analyse interrompue'):t('Analyse terminée'))+' · '+quantity(rows.size,' compatible(s) · ')+quantity(count-rows.size,' exclu(s)')+' · '+t('En cache')+' '+hits+' · '+((performance.now()-scanStart)/1000).toFixed(1)+' s')
   }catch(e){status(t(String(e)))}
   finally{
     cancelAnimationFrame(paint)
     $('scanFeed').hidden=true
     $('scanNames').replaceChildren()
     $('emptyTitle').textContent=t('Aucune vidéo trouvée')
-    $('emptyText').textContent=t('Vérifie le chemin ou choisis un autre dossier.')
+    $('emptyText').textContent=t('Vérifiez le chemin ou choisissez un autre dossier.')
     lock(false)
     if(!scanned||!scanComplete)studioNotice($('status').textContent)
   }
@@ -222,7 +217,7 @@ function estimateText(result,video){
   if(result.remux)return t('Remux · taille indicative')+' · '+bytes(video.size)
   const gain=Math.round((1-result.estimated/video.size)*100)
   const quality=result.capped?t('Débit cible'):'Q'+result.quality
-  return t(result.state)+' · '+result.mode.toUpperCase()+' · '+quality+'\n≈ '+bytes(result.estimated)+' ('+(gain>0?'−':gain<0?'+':'')+Math.abs(gain)+' %)\n'+scoreText(result)+' · '+result.segments+t(' extrait(s)')+(result.elapsed&&result.metric!=='VMAF'?' · ≈ '+duration(Math.ceil(result.elapsed)):'')
+  return t(result.state)+' · '+result.mode.toUpperCase()+' · '+quality+'\n≈ '+bytes(result.estimated)+' ('+(gain>0?'−':gain<0?'+':'')+Math.abs(gain)+' %)\n'+scoreText(result)+' · '+quantity(result.segments,' extrait(s)')+(result.elapsed&&result.metric!=='VMAF'?' · ≈ '+duration(Math.ceil(result.elapsed)):'')
 }
 async function start(estimateOnly=false,incoming=null,confirmed=false,space=null){
   if(busy||(!incoming&&$('start').disabled))return
@@ -396,15 +391,11 @@ async function start(estimateOnly=false,incoming=null,confirmed=false,space=null
     if(replaceOriginals&&!stopped)sendNotice(t(permanent?'Remplacer définitivement':'Remplacer avec sauvegarde')+' · '+copies+' · '+quantity(failures,' erreur(s)'))
     if(shutdown&&!stopped&&!failures&&copies>0&&done===ids.length)powerCountdown(sleep)
     const action=estimateOnly?t('Estimation'):t('Conversion')
-    const report=estimateOnly?quantity(copies,' recommandée(s) · Gain estimé ')+bytes(saved)+t(' · Aucune copie créée'):(replaceOriginals?t('Sauvegardes')+' · '+copies+' · ':quantity(copies,' copie(s) · '))+quantity(skipped,' ignorée(s) · Gain potentiel ')+bytes(saved)
-    const timing=estimateOnly&&forecast?' · ≈ '+duration(Math.ceil(forecast))+' '+t('en série'):''
-    if(!estimateOnly&&!replaceOriginals)status(batchSummary(copies,skipped,failures,saved,stopped))
-    else if(replaceOriginals&&locale==='fr')status([
-      stopped?'Arrêté':'',quantity(copies,' vidéo(s) remplacée(s)'),skipped?quantity(skipped,' vidéo(s) ignorée(s)'):'',
-      copies?(permanent?bytes(saved)+' de moins':'Sauvegardes dans l’historique'):'',failures?quantity(failures,' erreur(s)'):''
-    ].filter(Boolean).join(' · '))
-    else if(permanent)status(t('Remplacé')+' · '+copies+' · '+bytes(saved)+' · '+quantity(failures,' erreur(s)'))
-    else status((stopped?t('Arrêté'):action)+' · '+report+timing+' · '+quantity(failures,' erreur(s)')+(replaceOriginals&&copies?' → '+t('Historique'):'') )
+    if(estimateOnly){
+      const timing=forecast?' · ≈ '+duration(Math.ceil(forecast))+' '+t('en série'):''
+      const report=quantity(copies,' recommandée(s) · Gain estimé ')+bytes(saved)+t(' · Aucune copie créée')
+      status((stopped?t('Arrêté'):action)+' · '+report+timing+' · '+quantity(failures,' erreur(s)'))
+    }else status(batchSummary(copies,skipped,failures,saved,stopped,replaceOriginals,permanent))
   }catch(e){status(t(String(e)));if(!estimateOnly)sendNotice(t('À vérifier')+' · '+t('Erreur'))}finally{
     for(const {state} of items)if(!state.render){state.render=()=>{state.textContent=t('À reprendre')};state.render()}
     endGuard();checkpoint();await queueWrite
@@ -484,7 +475,35 @@ async function resumeSource(){
 $('health').onclick=async()=>{$('appMenu').click();await engineReady;toolsPanel()}
 $('total').textContent='0'+t(' fichiers')
 const languageReady=setupLanguage()
-const engineReady=languageReady.then(checkRuntime)
+async function installEngine(){
+  try{
+    const info=await invoke('install_engine')
+    if(!info?.ffmpeg||!info?.ffprobe)throw 'Installation impossible'
+    detected(info)
+    return true
+  }catch(e){
+    engineFailure=String(e)
+    renderHealth()
+    return false
+  }
+}
+async function prepareEngine(){
+  if(await checkRuntime())return true
+  const warning=$('dependencyWarning')
+  warning.setAttribute('role','status')
+  warning.querySelector('span').textContent=t('Installation de FFmpeg et FFprobe depuis GitHub…')
+  $('helpTools').hidden=true
+  const progress=element('progress','',warning)
+  progress.setAttribute('aria-label',warning.querySelector('span').textContent)
+  try{return await installEngine()}
+  finally{
+    progress.remove()
+    $('helpTools').hidden=false
+    warning.setAttribute('role','alert')
+    renderHealth()
+  }
+}
+const engineReady=languageReady.then(prepareEngine)
 setupWatch()
 setupWorkspace()
 setupProfiles()

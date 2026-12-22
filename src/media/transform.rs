@@ -182,7 +182,7 @@ impl Options {
             }
         }
         Err(if exact {
-            "Taille exacte inaccessible. Utilise le plafond."
+            "Taille exacte inaccessible. Utilisez le plafond."
         } else {
             "Plafond dépassé. Augmente la taille cible ou réduis la résolution."
         }

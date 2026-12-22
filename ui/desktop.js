@@ -145,15 +145,20 @@ function toolsPanel(){
     if(info.portable)element('small','Portable · FrameTuckData',area)
     if(info.directory)element('small',info.directory,area)
   }else{
-    element('p',t('FrameTuck utilise FFmpeg pour lire et convertir les vidéos. Installe-le ou indique où il se trouve.'),area)
-    const get=element('button',t('Télécharger FFmpeg'),area,'accent')
+    element('p',t('Choisissez le dossier contenant FFmpeg et FFprobe pour les utiliser sans téléchargement.'),area)
+    const reason=element('p',t(Object.hasOwn(messages,engineFailure)?engineFailure:'Installation impossible'),area,'error')
+    reason.id='installReason'
+    const auto=element('button',t('Réessayer l’installation'),area,'accent')
+    auto.id='installEngine'
+    auto.onclick=()=>run(false,true)
+    const get=element('button',t('Télécharger FFmpeg'),area,'link')
     get.id='downloadTools'
     get.onclick=()=>invoke('download_tools').catch(()=>{error.textContent='https://ffmpeg.org/download.html';error.hidden=false})
     element('small','ffmpeg.org',area)
   }
   const install=element('div','',area,'engineLocation')
-  const folderTip=t('Choisis un dossier de confiance qui contient les deux programmes, ffmpeg et ffprobe.')
-  element('p',info?folderTip:t('Si tu as téléchargé une archive, extrais-la et choisis le dossier bin.'),install)
+  const folderTip=t('Sélectionnez un dossier de confiance contenant FFmpeg et FFprobe.')
+  element('p',info?folderTip:t('Extrayez l’archive, puis sélectionnez le dossier obtenu ou son sous-dossier bin.'),install)
   const remember=element('label','',install)
   const box=element('input','',remember)
   box.type='checkbox'
@@ -173,7 +178,7 @@ function toolsPanel(){
   if(!info)element('small',folderTip,more)
   const log=element('small',engineFailure,more)
   more.hidden=!engineFailure
-  const run=async choose=>{
+  const run=async (choose,automatic=false)=>{
     if(busy)return
     error.hidden=true
     const controls=[...area.querySelectorAll('button,input'),$('close')]
@@ -183,7 +188,18 @@ function toolsPanel(){
     lock(true,false)
     let success=false
     try{
-      if(choose||info){
+      if(automatic){
+        const reason=$('installReason')
+        reason.textContent=t('Installation de FFmpeg et FFprobe depuis GitHub…')
+        reason.classList.remove('error')
+        if(!await installEngine()){
+          reason.classList.add('error')
+          reason.textContent=t(Object.hasOwn(messages,engineFailure)?engineFailure:'Installation impossible')
+          log.textContent=engineFailure
+          more.hidden=false
+          return
+        }
+      }else if(choose||info){
         const result=await invoke('configure_tools',{reset:!choose,remember:box.checked})
         if(!result)return
         detected(result)
@@ -194,7 +210,7 @@ function toolsPanel(){
         await checkRuntime()
         if(!engineInfo){toolsPanel();return}
       }
-      error.textContent=t('Vérifie que les deux programmes sont installés et réessaie.')
+      error.textContent=t('Vérifiez que les deux programmes sont installés et réessayez.')
       error.hidden=false
       log.textContent=String(e)
       more.hidden=false
@@ -234,7 +250,7 @@ function setupDesktop(){
     goPreview:()=>inspectFrame(selected()[0].video),
     goStats:showStats,goProfiles:manageProfiles,
     about:()=>{
-      panel('FrameTuck 1.25.1')
+      panel('FrameTuck 1.26.0')
       element('p','© 2026 FrameTuck contributors · MIT')
       element('p',t('Historique local')+' · '+t('Sauvegardes'))
       element('small','FFmpeg / FFprobe · ffmpeg.org')
@@ -276,7 +292,7 @@ function profileExchange(){
       const data=file.files[0]
       if(!data||data.size>16384)throw Error('16 KiB')
       const profile=await invoke('validate_profile',{raw:await data.text()})
-      if(profiles.some(p=>normalize(p.name)===normalize(profile.name)))return element('p',t('Choisis un nom unique.'))
+      if(profiles.some(p=>normalize(p.name)===normalize(profile.name)))return element('p',t('Choisissez un nom unique.'))
       if(storeProfiles([...profiles,profile])){
         $('preset').value=String(profiles.length-1)
         $('preset').onchange()

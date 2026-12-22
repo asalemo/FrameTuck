@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main, master]
+    tags: ['v*.*.*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -84,6 +85,16 @@ jobs:
           cp -R LICENSE THIRD-PARTY-NOTICES.txt docs "$stage/"
           "$stage/bin/frametuck" --version
           tar -czf "target/FrameTuck-$version-$platform-CLI.tar.gz" -C "$RUNNER_TEMP" FrameTuck
+      - name: Assemble and test Windows downloads
+        if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $v=(Get-Content package.json -Raw | ConvertFrom-Json).version
+          New-Item -ItemType Directory -Force bin,releases | Out-Null
+          Copy-Item target/release/frametuck.exe bin/frametuck.exe
+          Copy-Item target/release/squeeze-video.exe FrameTuck.exe
+          Copy-Item "target/release/bundle/nsis/FrameTuck_${v}_x64-setup.exe" "releases/FrameTuck-$v-Windows-x64-Setup.exe"
+          ./packaging/package-windows.ps1
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
         with:
@@ -94,9 +105,39 @@ jobs:
             THIRD-PARTY-NOTICES.txt
             docs/CLI.md
             LICENSE
+            releases/*.zip
+            releases/*.exe
             target/*-CLI.tar.gz
             target/release/frametuck.exe
             target/release/bundle/nsis/*.exe
             target/release/bundle/deb/*.deb
             target/release/bundle/dmg/*.dmg
 
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: desktop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: desktop-*
+          path: builds
+      - name: Check release inputs
+        run: python3 packaging/release.py
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*
+      - name: Create release after all checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "FrameTuck ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest

@@ -146,7 +146,7 @@ impl Options {
             c.arg("-map").arg(format!("0:{}", t.index));
             if t.kind == "subtitle" {
                 if self.format == "mp4" && !t.text() {
-                    return Err("Sous-titres image incompatibles avec MP4. Utilise MKV ou retire ces pistes.".into());
+                    return Err("Sous-titres image incompatibles avec MP4. Utilisez MKV ou retirez ces pistes.".into());
                 }
                 if v.tracks
                     .iter()

@@ -7,8 +7,9 @@ const studio={
 const inStudio=()=>document.body.classList.contains('studio')
 const studioTime=seconds=>duration(seconds).replace(/^00:/,'')
 function studioSize(n){
-  const [unit,scale]=n>=1e9?[t('Go'),1e9]:[t('Mo'),1e6]
-  return new Intl.NumberFormat(locale,{maximumFractionDigits:n>=1e9?1:2}).format(n/scale)+' '+unit
+  const size=Math.abs(n)
+  const [unit,scale]=size>=1e9?[t('Go'),1e9]:size>=1e6||!size?[t('Mo'),1e6]:size>=1000?[locale==='fr'?'ko':'kB',1000]:[locale==='fr'?'o':'B',1]
+  return new Intl.NumberFormat(locale,{maximumFractionDigits:size>=1e9?1:2}).format(n/scale)+' '+unit
 }
 function studioNotice(message){
   if(!studio.ready||!inStudio()||(busy&&!$('stop').hidden))return
@@ -54,14 +55,18 @@ function showBatchResult(copies,replace,permanent){
   $('resultOpen').onclick=replace?()=>backupManager():openCopies
   $('batchResult').hidden=false
 }
-function batchSummary(copies,skipped,failures,saved,stopped){
+function sizeChange(saved){
+  return t(saved<0?'Augmentation de taille':'Réduction de taille')+' '+studioSize(Math.abs(saved))
+}
+function batchSummary(copies,skipped,failures,saved,stopped,replace=false,permanent=false){
   const counted=(n,one,many)=>n?t(n===1?one:many).replace('{n}',n):''
   return [
     stopped?t('Arrêté'):'',
-    counted(copies,'1 copie créée','{n} copies créées'),
+    replace?counted(copies,'1 vidéo remplacée','{n} vidéos remplacées'):counted(copies,'1 copie créée','{n} copies créées'),
     counted(skipped,'1 vidéo ignorée','{n} vidéos ignorées'),
     counted(failures,'1 erreur','{n} erreurs'),
-    saved>0?t('Gain potentiel')+' '+studioSize(saved):''
+    copies&&saved?sizeChange(saved):'',
+    copies&&replace&&!permanent?t('Sauvegardes dans l’historique'):''
   ].filter(Boolean).join(' · ')||t('Conversion terminée')
 }
 function showAdd(show){
@@ -157,8 +162,8 @@ function syncStudio(items){
   $('sourceFolder').hidden=!label||explicitPaths?.length>1
   $('folderLabel').textContent=label||''
   $('sourceFolder').title=t('Vidéos à convertir')+' · '+(folder||'')
-  $('welcomeTitle').textContent=t(!scanned?'Dépose tes vidéos ici':!count?'Aucune vidéo trouvée':'Aucune sélection')
-  $('welcomeNote').textContent=t(!scanned?'Une ou plusieurs vidéos, des dossiers ou les deux.':!count?'Vérifie le chemin ou choisis un autre dossier.':'Vidéos à convertir')
+  $('welcomeTitle').textContent=t(!scanned?'Déposez vos vidéos ici':!count?'Aucune vidéo trouvée':'Aucune sélection')
+  $('welcomeNote').textContent=t(!scanned?'Ajoutez des fichiers ou des dossiers. Les originaux sont conservés par défaut.':!count?'Vérifiez le chemin ou choisissez un autre dossier.':'Vidéos à convertir')
   $('welcomeList').hidden=!catalog.length
   $('welcome').hidden=!!videos.length||(busy&&!scanned&&!$('stop').hidden)
   $('screen').hidden=!videos.length

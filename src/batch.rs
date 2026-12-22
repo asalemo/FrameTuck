@@ -129,7 +129,7 @@ pub fn run(
         for mode in ["nvenc", "amf"] {
             hardware(mode, &o.codec, stopped).map_err(|e| {
                 format!(
-                    "{} indisponible. Choisis Automatique. {e}",
+                    "{} indisponible. Choisissez Automatique. {e}",
                     mode.to_uppercase()
                 )
             })?;

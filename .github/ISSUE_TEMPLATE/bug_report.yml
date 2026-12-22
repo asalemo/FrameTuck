@@ -1,0 +1,25 @@
+name: Bug report
+description: Report unexpected behaviour
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal paths, credentials and identifying media details. Report security issues privately.
+  - type: textarea
+    id: context
+    attributes:
+      label: Which version, operating system and encoder are you using?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this with a sample video?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true

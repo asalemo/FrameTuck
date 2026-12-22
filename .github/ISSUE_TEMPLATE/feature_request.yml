@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest a change to a real workflow
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal paths, credentials and identifying media details. Report security issues privately.
+  - type: textarea
+    id: context
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How do you do it today?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What would make this easier?
+    validations:
+      required: true

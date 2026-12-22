@@ -138,6 +138,11 @@ try{
        return {ffmpeg:'8',ffprobe:'8'}
      }
      if(cmd==='analyze'){window.analyzed=p.paths;return {stopped:false,files:false}}
+     if(cmd==='install_engine'){
+       window.attempts=(window.attempts||0)+1
+       if(!sessionStorage.getItem('online'))throw 'Téléchargement impossible'
+       return {ffmpeg:'8',ffprobe:'8'}
+     }
      if(cmd==='download_tools')window.downloadAsked=true
    }}}
  })
@@ -149,8 +154,13 @@ try{
  assert(await fresh.locator('html').evaluate(x=>x.classList.contains('light')))
  await fresh.emulateMedia({colorScheme:'dark'})
  await fresh.waitForFunction(()=>!document.documentElement.classList.contains('light'))
+ assert.equal(await fresh.evaluate(()=>window.attempts),undefined)
  await fresh.click('#firstRun')
  assert(!/ffmpeg|ffprobe/i.test(await fresh.textContent('#details')))
+ assert(await fresh.isVisible('#setupFile'))
+ assert(await fresh.isVisible('#setupFolder'))
+ await fresh.click('#setupFile')
+ await fresh.waitForSelector('#setupFolder')
  await fresh.click('#setupDone')
  await fresh.evaluate(()=>{
    const data=new DataTransfer()
@@ -176,6 +186,9 @@ try{
  assert.equal(await fresh.getAttribute('html','dir'),'rtl')
  assert(!await fresh.evaluate(()=>window.analyzed||window.downloadAsked))
  assert(!await fresh.isVisible('#dependencyWarning'))
+ assert.equal(await fresh.evaluate(()=>window.attempts),1)
+ await fresh.click('#installEngine')
+ await fresh.waitForFunction(()=>window.attempts===2)
  await fresh.click('#downloadTools')
  assert(await fresh.evaluate(()=>window.downloadAsked))
  await fresh.click('#chooseTools')
@@ -201,6 +214,15 @@ try{
  await fresh.click('#appMenu')
  await fresh.selectOption('#lang','system')
  assert.equal(await fresh.getAttribute('html','lang'),'ar')
+ await fresh.evaluate(()=>{
+   sessionStorage.setItem('missing','1')
+   sessionStorage.setItem('online','1')
+   sessionStorage.setItem('pending','C:/First')
+ })
+ await fresh.reload()
+ await fresh.waitForFunction(()=>window.analyzed)
+ assert.deepEqual(await fresh.evaluate(()=>[window.attempts,window.analyzed]),[1,['C:/First']])
+ assert(await fresh.isHidden('#dependencyWarning'))
  await fresh.close()
  assert.deepEqual(errors,[])
  // Start in the viewer. Focus and selection are independent.
@@ -542,7 +564,23 @@ try{
    assert.equal(await page.evaluate(()=>localStorage.getItem('squeeze.sessions.v1')),stored)
    assert.match(await page.locator('.row .state').filter({hasText:'SSIM'}).first().textContent(),/0.977/)
    assert.match(await page.locator('.row .state').filter({hasText:'SSIM'}).first().textContent(),/NVENC · Q28.*0.9780.*AMF · Q27.*0.9770/s)
-   if(width===1160)await page.screenshot({path:'target/estimates.png'})
+   if(width===1160){
+     await page.screenshot({path:'target/estimates.png'})
+     if(process.env.README_PREVIEW){
+       for(const locale of ['en','fr']){
+         await page.click('#appMenu')
+         await page.selectOption('#lang',locale)
+         await page.keyboard.press('Escape')
+         if(locale==='en'){
+           await page.evaluate(()=>{
+             document.activeElement.blur()
+             for(const el of document.querySelectorAll('body *'))if(el.scrollTop)el.scrollTop=0
+           })
+           await page.screenshot({path:'target/desktop-en.png'})
+         }
+       }
+     }
+   }
    await page.selectOption('#threshold','98')
    assert.equal(await page.locator('.row .state').filter({hasText:'SSIM'}).count(),0)
    await page.selectOption('#threshold','96')
@@ -633,6 +671,21 @@ try{
    await page.keyboard.press('Escape')
    assert.equal(await page.getAttribute('html','dir'),['ar','ur'].includes(locale)?'rtl':'ltr')
    assert.equal(await page.getAttribute('html','lang'),locale)
+   for(const key of ['Installation impossible','Réessayer l’installation','Téléchargement impossible']){
+     const translated=await page.evaluate(key=>t(key),key)
+     assert.ok(translated.trim() && (locale==='fr'||translated!==key),locale+' '+key)
+   }
+   const labels=await page.evaluate(()=>[quantity(1,' fichier(s)'),quantity(2,' fichier(s)'),quantity(1,' extrait(s)'),bytes(1234000),studioSize(1234000)])
+   assert.equal(labels[3],labels[4])
+   const [backup,permanent]=await page.evaluate(()=>[false,true].map(permanent=>batchSummary(1,0,0,-1e6,false,true,permanent)))
+   assert.notEqual(backup,permanent)
+   if(locale==='en'){
+     assert.equal(permanent,'1 video replaced · Size increase 1 MB')
+     assert.match(backup,/Backups available in History/)
+   }
+   assert(!labels.join(' ').includes('(s)'))
+   if(locale==='en')assert.deepEqual(labels.slice(0,4),['1 file','2 files','1 sample','1.23 MB'])
+   if(locale==='fr')assert.deepEqual(labels.slice(0,4),['1 fichier','2 fichiers','1 extrait','1,23 Mo'])
    if(locale!=='fr')assert.notEqual(await page.textContent('#start'),'Compresser')
    assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight))
    await page.selectOption('#preset','convert')
@@ -816,7 +869,7 @@ try{
  await page.waitForSelector('.backupPick')
  assert.equal(await page.locator('.backupPick:checked').count(),0)
  assert(await page.isDisabled('#trashBatch'))
- assert.match(await page.textContent('#details'),/−95.4 Mio/)
+ assert.match(await page.textContent('#details'),/−100 Mo/)
  await page.locator('.backupAll').first().check()
  assert.equal(await page.locator('.backupPick:checked').count(),2)
  await page.screenshot({path:'target/backups.png'})
@@ -843,9 +896,17 @@ try{
  await page.waitForFunction(()=>window.reportSaved)
  await page.click('#close')
  await page.click('#appMenu')
+ await page.evaluate(()=>localStorage.setItem('frametuck.repository','asalemo/fremtok'))
  await page.click('#goUpdates')
- assert(await page.isDisabled('#checkRelease'))
+ assert(await page.isEnabled('#checkRelease'))
  assert.equal(await page.evaluate(()=>window.checked),undefined)
+ assert(await page.isHidden('#repository'))
+ await page.click('#checkRelease')
+ await page.waitForSelector('#openRelease')
+ assert.equal(await page.evaluate(()=>window.checked),'asalemo/FrameTuck')
+ await page.click('#details summary')
+ await page.fill('#repository','')
+ assert(await page.isDisabled('#checkRelease'))
  await page.fill('#repository','Example/FrameTuck')
  await page.click('#checkRelease')
  await page.waitForSelector('#openRelease')
