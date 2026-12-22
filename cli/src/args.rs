@@ -425,7 +425,7 @@ mod tests {
             )
         };
         assert!(
-            job("--gpu nvenc --profile balanced")
+            job("--gpu auto --profile balanced")
                 .unwrap()
                 .options
                 .transform
@@ -434,6 +434,15 @@ mod tests {
         assert!(!job("--cpu-decode").unwrap().options.transform.hw_decode);
         assert!(!job("--codec copy").unwrap().options.transform.hw_decode);
         assert!(job("--cpu-verify").unwrap().options.transform.cpu_verify);
+        assert!(job("--cpu-decode --hw-decode").is_err());
+        if cfg!(target_os = "macos") {
+            assert!(job("--gpu videotoolbox --profile balanced").is_ok());
+            assert!(job("--gpu nvenc --profile balanced").is_err());
+            assert!(job("--gpu dual --gpu-policy predict --jobs 2").is_err());
+            return;
+        }
+        let nv = job("--gpu nvenc --profile balanced").unwrap();
+        assert!(nv.options.transform.hw_decode);
         assert!(job("--gpu dual --gpu-policy predict --jobs 2").is_ok());
         assert!(job("--gpu dual --gpu-policy predict --jobs 3").is_err());
         assert!(job("--gpu dual --gpu-policy matched --jobs 2").is_ok());
@@ -445,7 +454,6 @@ mod tests {
         ] {
             assert!(job(&format!("--gpu dual --gpu-policy matched {extra}")).is_err());
         }
-        assert!(job("--cpu-decode --hw-decode").is_err());
     }
     #[test]
     fn benchmark_is_file_only_and_never_replaces() {
@@ -483,7 +491,7 @@ mod tests {
                 "92",
             ]
             .map(String::from);
-            assert_eq!(parse(&args).is_ok(), ok);
+            assert_eq!(parse(&args).is_ok(), ok && !cfg!(target_os = "macos"));
         }
     }
     #[test]
