@@ -18,6 +18,8 @@ FrameTuck runs FFmpeg on your computer. Drop in a file or a folder, choose wheth
 
 ## Choose a download
 
+[Checksums for 1.26.0](docs/SHA256SUMS-1.26.0.txt) · [Build provenance](SECURITY.md)
+
 | Platform | Desktop | For scripts |
 | --- | --- | --- |
 | Windows x64 | [Setup](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Windows-x64-Setup.exe) or [portable ZIP](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Windows-x64-Portable.zip) | [CLI ZIP](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Windows-x64-CLI.zip) |

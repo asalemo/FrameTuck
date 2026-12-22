@@ -30,6 +30,7 @@ $project=@(
  '.github/workflows/docs.yml'
  'SECURITY.md'
  'docs/PRIVACY.md'
+ 'docs/SHA256SUMS-1.26.0.txt'
  'docs/assets/frametuck.svg'
  'docs/assets/desktop.png'
  'packaging/release.py'

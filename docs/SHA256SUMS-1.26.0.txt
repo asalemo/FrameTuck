@@ -1,0 +1,8 @@
+2ceb2c616e751821e6bef671229f918ba1ba10c96a4876aeb3cb23696d776d8a  FrameTuck-1.26.0-Linux-x64.deb
+2fc3e0e4e153941c3ade535ccd5885e39e641c7d2dea3042dd9ff5a767696a21  FrameTuck-1.26.0-Windows-x64-Portable.zip
+44d99591306469d7bb5b771d3f9c8631ab5906f1af4e7fed29af8a988fc29c5e  source-1.26.0.zip
+553d6bbb3c716ea032aeb46973199aea799fdcb6a6b70ea96a626e741ae77f16  FrameTuck-1.26.0-macOS-arm64.dmg
+5c92e39b8578e323e160ec0c478d047748ed42be452c895fa7848acc8d855674  FrameTuck-1.26.0-Linux-x64-CLI.tar.gz
+7251c67e1a87b7011a4c59e2e1752b372fd4b0d7e89e3243ec38fe1e2fe2b52b  FrameTuck-1.26.0-Windows-x64-Setup.exe
+ae079e4a8495709e7bea01bbfaf6c263ebe4f4c653eb976c87b855ef90904b3d  FrameTuck-1.26.0-Windows-x64-CLI.zip
+ce46c7043d7472c09d505381f3f0dacf4165b8b59727f1e1625513efc6953189  FrameTuck-1.26.0-macOS-arm64-CLI.tar.gz
