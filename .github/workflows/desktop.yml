@@ -146,6 +146,7 @@ jobs:
           test "$(git rev-parse v1.26.0^{commit})" = 4e49f567ef6417b3fa4471c1cb676f31da859137
           git diff --exit-code v1.26.0 -- packaging/release.py CHANGELOG.md package.json
           echo "RELEASE_TAG=v1.26.0" >> "$GITHUB_ENV"
+          mkdir -p builds
           fetch_build() {
             local name="$1" id="$2" digest="$3"
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
