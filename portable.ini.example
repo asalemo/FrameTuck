@@ -1,8 +1,8 @@
 ; FrameTuck
 ; Ferme le studio puis renomme ce fichier en portable.ini pour activer FrameTuckData.
 ; Choisis un dossier personnel accessible en écriture. L'historique contient des chemins.
-; Les données existantes restent dans le profil système. Voir START-HERE.md et CLI.md.
+; Les données existantes restent dans le profil système. Voir docs/START-HERE.md et docs/CLI.md.
 ;
 ; Close the app and rename this file to portable.ini to enable FrameTuckData.
 ; Use a trusted writable location. History includes paths. Existing settings stay
-; in the system profile. See START-HERE.md and CLI.md.
+; in the system profile. See docs/START-HERE.md and docs/CLI.md.

@@ -4,7 +4,7 @@
 
 Dans **Pilotage du lot**, choisissez **Basse consommation**. Sous Linux, sélectionnez H.264 puis V4L2 M2M pour une carte compatible. À Q27, FrameTuck demande 2 Mbit/s. Une valeur Q inférieure augmente le débit. Vérifiez la qualité sur une scène rapide. Conservez les originaux et un gain minimal de 10 %. Le bouton **Auto · VMAF / SSIM** choisit VMAF 92 ou SSIM 0,96 suivant les filtres locaux.
 
-**Conversion distante · SSH** traite des fichiers déjà présents sur une machine Linux. Voir le [guide NAS et conteneurs](docs/nas.md).
+**Conversion distante · SSH** traite des fichiers déjà présents sur une machine Linux. Voir le [guide NAS et conteneurs](nas.md).
 
 ## Mesurer avant de choisir
 
@@ -50,12 +50,12 @@ La version locale 1.18.0 partage les profils entre le studio et la [ligne de com
 | Avis de fin de lot ou d’intervention | … → Notifications système |
 | Vérification des publications stables, sur demande | … → Mises à jour |
 
-Les douze profils incluent WebM avec AV1 ou VP9, MOV et le remux. Le studio et la CLI gèrent les rotations par quarts de tour, le 10 bits et le HDR statique sous les [conditions décrites dans le guide](README.md). Le mode autonome s’active avec `portable.ini`.
+Les douze profils incluent WebM avec AV1 ou VP9, MOV et le remux. Le studio et la CLI gèrent les rotations par quarts de tour, le 10 bits et le HDR statique sous les [conditions décrites dans le guide](../README.md). Le mode autonome s’active avec `portable.ini`.
 
 ## Avant publication
 
 - Recueillir les retours sur le ZIP portable et sur des copies de vidéos réelles. Préserver la version 1.8.1 pour comparaison.
-- Exécuter la CLI sur macOS, vérifier Docker Engine et tester les autorisations du NAS. La CLI et les conteneurs 1.7 ont passé les [essais Linux sur Intel Arc](docs/linux-intel.md) sous Podman avec les sources en lecture seule.
+- Exécuter la CLI sur macOS, vérifier Docker Engine et tester les autorisations du NAS. La CLI et les conteneurs 1.7 ont passé les [essais Linux sur Intel Arc](linux-intel.md) sous Podman avec les sources en lecture seule.
 - Vérifier les sélecteurs, le geste de dépôt, les notifications, la corbeille et la reprise sur des installations propres de Windows, macOS et Linux. Tester installation, mise à niveau et désinstallation.
 - Compléter les tests de panne sur des volumes jetables, y compris les déconnexions réseau. Vérifier la lisibilité et la terminologie des dix langues avec des locuteurs natifs.
 - Valider le nom, les notices de dépendances, la stratégie de signature et le dépôt officiel. Relire le contenu de l’archive source et les empreintes des paquets destinés à la diffusion.

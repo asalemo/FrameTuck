@@ -1,6 +1,6 @@
 # Release notes
 
-[Detailed release history in French](CHANGELOG.fr.md)
+[Detailed release history in French](docs/CHANGELOG.fr.md)
 
 ## 1.25.1
 
@@ -16,4 +16,4 @@
 
 ## Earlier versions
 
-Versions 1.19–1.24 added Intel testing, resource controls, replacement choices, hardware decoding and AMD calibration. Earlier releases introduced the desktop app, shared presets, CLI automation, local learning, quality checks and low-power workflows. See the [version-by-version archive](CHANGELOG.fr.md) for the original notes.
+Versions 1.19–1.24 added Intel testing, resource controls, replacement choices, hardware decoding and AMD calibration. Earlier releases introduced the desktop app, shared presets, CLI automation, local learning, quality checks and low-power workflows. See the [version-by-version archive](docs/CHANGELOG.fr.md) for the original notes.

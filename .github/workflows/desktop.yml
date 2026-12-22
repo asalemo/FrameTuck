@@ -54,8 +54,8 @@ jobs:
         run: |
           cli=target/release/frametuck
           if [[ "$RUNNER_OS" == Windows ]]; then cli="$cli.exe"; fi
-          node test-cli.mjs "$cli"
-          if [[ "$RUNNER_OS" == Windows ]]; then node test-formats.mjs "$cli"; fi
+          node tests/test-cli.mjs "$cli"
+          if [[ "$RUNNER_OS" == Windows ]]; then node tests/test-formats.mjs "$cli"; fi
       - name: Verify the CPU container on Linux
         if: runner.os == 'Linux'
         run: |
@@ -81,7 +81,7 @@ jobs:
           stage="$RUNNER_TEMP/FrameTuck"
           mkdir -p "$stage/bin"
           install -m 755 target/release/frametuck "$stage/bin/"
-          cp -R LICENSE THIRD-PARTY-NOTICES.txt CLI.md CLI.fr.md docs examples "$stage/"
+          cp -R LICENSE THIRD-PARTY-NOTICES.txt docs examples "$stage/"
           "$stage/bin/frametuck" --version
           tar -czf "target/FrameTuck-$version-$platform-CLI.tar.gz" -C "$RUNNER_TEMP" FrameTuck
       - uses: actions/upload-artifact@v4
@@ -92,7 +92,7 @@ jobs:
           if-no-files-found: error
           path: |
             THIRD-PARTY-NOTICES.txt
-            CLI.md
+            docs/CLI.md
             LICENSE
             target/*-CLI.tar.gz
             target/release/frametuck.exe

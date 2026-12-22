@@ -18,7 +18,7 @@ La commande benchmark échantillonne la charge NVIDIA avant le test (`baseline`,
 
 ## Linux et serveurs
 
-`frametuck check --probe --json` essaie les encodeurs H.264. `--eco` choisit une tâche, deux threads demandés et le préréglage rapide. Sur Linux, la CLI attend entre les fichiers si la température SoC atteint 78 °C et reprend sous 70 °C. `--auto-metric` sélectionne VMAF 92 ou SSIM 0,96 selon le moteur. Ces métriques mesurent des propriétés différentes. Un seuil explicite est prioritaire en restant incompatible avec cette option. Voir le [guide NAS](docs/nas.md).
+`frametuck check --probe --json` essaie les encodeurs H.264. `--eco` choisit une tâche, deux threads demandés et le préréglage rapide. Sur Linux, la CLI attend entre les fichiers si la température SoC atteint 78 °C et reprend sous 70 °C. `--auto-metric` sélectionne VMAF 92 ou SSIM 0,96 selon le moteur. Ces métriques mesurent des propriétés différentes. Un seuil explicite est prioritaire en restant incompatible avec cette option. Voir le [guide NAS](nas.md).
 
 ```sh
 frametuck compress /videos --gpu v4l2m2m --codec h264 --eco --quality 27 --min-gain 10 --format mp4 --json
@@ -127,7 +127,7 @@ Lors d’une conversion compatible, `--hw-decode --gpu nvenc --limit 1080` perme
 bin/frametuck.exe scan "D:/Films" --recursive --json
 ```
 
-Le rapport contient les fichiers (`files`), les erreurs (`failed`), le nombre de résultats réutilisés (`cached`) et la durée du parcours et de l’analyse (`elapsedMs`, hors démarrage et miniatures). Répéter la commande pour mesurer le second passage. Voir les [précautions de confidentialité](README.md#analyse-rapide).
+Le rapport contient les fichiers (`files`), les erreurs (`failed`), le nombre de résultats réutilisés (`cached`) et la durée du parcours et de l’analyse (`elapsedMs`, hors démarrage et miniatures). Répéter la commande pour mesurer le second passage. Voir les [précautions de confidentialité](../README.md#analyse-rapide).
 
 Pour la conversion, `--hw-decode` demande une accélération sur les sources 8 bits H.264, HEVC, AV1 et VP9 compatibles sans rotation ni filtrage incompatible, avec encodeur matériel. Le champ `hwDecodeRequested` indique la demande sur la tentative réussie. Il ne prouve pas que le pilote a servi. Le champ `decoder` du résultat de conversion indique `CPU`, `D3D11VA` (AMD sous Windows), `CUDA` (NVENC), ou `Auto · FFmpeg` lorsque le choix reste délégué et inconnu. Le remux exclut cette option.
 
@@ -197,7 +197,7 @@ Ferme l’application et renomme `portable.ini.example` en `portable.ini` dans l
 
 ### Un profil sur deux ordinateurs
 
-Le fichier [Archive 96](examples/profiles/archive-96.json) définit du HEVC en MKV avec un seuil SSIM de 0,96 sur les extraits et une réduction minimale de 20 %. Son moteur `auto` laisse chaque poste choisir un encodeur disponible. Le studio peut importer ce fichier et la CLI le lit directement.
+Le fichier [Archive 96](../examples/profiles/archive-96.json) définit du HEVC en MKV avec un seuil SSIM de 0,96 sur les extraits et une réduction minimale de 20 %. Son moteur `auto` laisse chaque poste choisir un encodeur disponible. Le studio peut importer ce fichier et la CLI le lit directement.
 
 ```sh
 frametuck estimate film.mp4 --profile examples/profiles/archive-96.json
@@ -295,7 +295,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
   frametuck:1.8 compress /input --output /output --recursive --smart --gpu cpu --json
 ```
 
-L’image utilise FFmpeg fourni par Debian. Elle n’embarque pas l’interface graphique. Avec la version 1.7, sa construction et une conversion sur CPU ont réussi avec Podman sous Bazzite. Docker Engine reste à vérifier. Pour les GPU Intel, voir les [essais sur Arc A770](docs/linux-intel.md) et la variante facultative `Dockerfile.intel`.
+L’image utilise FFmpeg fourni par Debian. Elle n’embarque pas l’interface graphique. Avec la version 1.7, sa construction et une conversion sur CPU ont réussi avec Podman sous Bazzite. Docker Engine reste à vérifier. Pour les GPU Intel, voir les [essais sur Arc A770](linux-intel.md) et la variante facultative `Dockerfile.intel`.
 
 ## Compiler sans le studio
 

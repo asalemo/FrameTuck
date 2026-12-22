@@ -30,7 +30,7 @@ try {
     ['compress',dir,'--gpu','cpu','--gpu','auto'],['compress',dir,'--jobs','0'],
     ['compress',dir,'--profile','nonexistent'],['compress',dir,'--recursiv']
   ])assert.equal(run(2,...args).status,'error')
-  const portable=JSON.parse(readFileSync(new URL('./examples/profiles/archive-96.json',import.meta.url)))
+  const portable=JSON.parse(readFileSync(new URL('../examples/profiles/archive-96.json',import.meta.url)))
   const broken=structuredClone(portable)
   broken.options.minGian=broken.options.minGain
   delete broken.options.minGain

@@ -3,9 +3,10 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "test": "node test-ui.mjs",
-    "test:formats": "cargo build --locked -p frametuck && node test-formats.mjs",
-    "test:cli": "cargo build --locked -p frametuck && node test-cli.mjs",
+    "test": "node tests/test-ui.mjs",
+    "test:scan": "cargo build --locked -p frametuck && node tests/test-scan.mjs",
+    "test:formats": "cargo build --locked -p frametuck && node tests/test-formats.mjs",
+    "test:cli": "cargo build --locked -p frametuck && node tests/test-cli.mjs",
     "build:cli": "node packaging/build.mjs --cli",
     "tauri": "tauri",
     "build": "node packaging/build.mjs"

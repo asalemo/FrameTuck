@@ -17,13 +17,13 @@ try {
     if ($LASTEXITCODE) {throw 'CLI Clippy failed'}
     cargo build --locked -p frametuck
     if ($LASTEXITCODE) {throw 'CLI build failed'}
-    node test-scan.mjs
+    node tests/test-scan.mjs
     if ($LASTEXITCODE) {throw 'Cache checks failed'}
-    node test-cli.mjs
+    node tests/test-cli.mjs
     if ($LASTEXITCODE) {throw 'CLI checks failed'}
-    node test-formats.mjs
+    node tests/test-formats.mjs
     if ($LASTEXITCODE) {throw 'Media format checks failed'}
-    node test-ui.mjs
+    node tests/test-ui.mjs
     if ($LASTEXITCODE) {throw 'Frontend checks failed'}
     if ($Native) {
         cargo build --locked --features smoke

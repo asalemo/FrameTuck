@@ -1,6 +1,6 @@
 # Linux servers, Raspberry Pi and NAS
 
-[Français](nas.fr.md) · [CLI reference](../CLI.md)
+[Français](nas.fr.md) · [CLI reference](CLI.md)
 
 Use the Linux x64 CLI on compatible x86-64 hosts. For ARM64, build the image on the target or use Buildx. Check the CPU architecture and container support of your NAS first. A working hardware decoder does not imply a hardware encoder is available.
 

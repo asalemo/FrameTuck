@@ -4,7 +4,7 @@
 
 Dans **Paramètres de conversion**, choisissez **Basse consommation**. Sous Linux, sélectionnez H.264 puis V4L2 M2M pour une carte compatible. À Q27, FrameTuck demande 2 Mbit/s. Une valeur Q inférieure augmente le débit. Vérifiez la qualité sur une scène rapide. Conservez les originaux et un gain minimal de 10 %. Le bouton **Auto · VMAF / SSIM** choisit VMAF 92 ou SSIM 0,96 suivant les filtres locaux.
 
-**Conversion distante · SSH** traite des fichiers déjà présents sur une machine Linux. Voir le [guide NAS et conteneurs](docs/nas.md).
+**Conversion distante · SSH** traite des fichiers déjà présents sur une machine Linux. Voir le [guide NAS et conteneurs](nas.md).
 
 ## Mesurer avant de choisir
 

@@ -2,7 +2,7 @@
 
 **Compress a folder of videos without guessing which files are worth converting.**
 
-[Download 1.25.1](https://github.com/asalemo/fremtok/releases/tag/v1.25.1) · [Getting started](START-HERE.md) · [Command line](CLI.md) · [Français](README.fr.md)
+[Download 1.25.1](https://github.com/asalemo/fremtok/releases/tag/v1.25.1) · [Getting started](docs/START-HERE.md) · [Command line](docs/CLI.md) · [Français](docs/README.fr.md)
 
 I started FrameTuck because my video library was filling up my server. Re-encoding every file took hours, and some copies barely saved any space. I wanted to compare settings on a few scenes, set a minimum saving and leave the rest of the folder alone.
 
@@ -16,7 +16,7 @@ FrameTuck runs FFmpeg on your computer. Drop in a file or a folder, choose wheth
 | Linux x64 (Ubuntu 24.04) | [Debian package](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-Linux-x64.deb) | [CLI tar.gz](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-Linux-x64-CLI.tar.gz) |
 | macOS (Apple Silicon) | [Disk image](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-macOS-arm64.dmg) | [CLI tar.gz](https://github.com/asalemo/fremtok/releases/download/v1.25.1/FrameTuck-1.25.1-macOS-arm64-CLI.tar.gz) |
 
-Install [FFmpeg and FFprobe](https://ffmpeg.org/download.html). Windows also needs WebView2. On macOS, use `brew install ffmpeg-full` for AV1 support. These builds have no publisher signature or Apple notarization. See the [installation guide](START-HERE.md) for requirements and checksums.
+Install [FFmpeg and FFprobe](https://ffmpeg.org/download.html). Windows also needs WebView2. On macOS, use `brew install ffmpeg-full` for AV1 support. These builds have no publisher signature or Apple notarization. See the [installation guide](docs/START-HERE.md) for requirements and checksums.
 
 ## Try a small batch
 
@@ -28,8 +28,8 @@ With NVIDIA and AMD together, constant-quality mode can estimate file size and S
 
 ## Guides
 
-- [Profiles, reports and automation](CLI.md) · [NAS, Docker and SSH](docs/nas.md)
+- [Profiles, reports and automation](docs/CLI.md) · [NAS, Docker and SSH](docs/nas.md)
 - [Intel on Linux](docs/linux-intel.md) · [Optional VMAF CUDA worker](docs/vmaf-cuda.md)
-- [Release notes](CHANGELOG.md) · [Build and test](VALIDATION.md) · [Contributing](CONTRIBUTING.md)
+- [Release notes](CHANGELOG.md) · [Build and test](docs/VALIDATION.md) · [Contributing](CONTRIBUTING.md)
 
 [MIT license](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt)

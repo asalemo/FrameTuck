@@ -67,7 +67,7 @@ Les deux mêmes sources sans audio (Big Buck Bunny 117,67 s en 1080p et Tears of
 
 Les empreintes SHA-256 des paquets vidéo correspondent aux sorties 1.12 pour la RTX et le duo après calibration, et pour Radeon dès le premier passage. Avec la RTX sans historique, les scores CPU sont de 93,957 et 93,542. En double GPU sans historique, ils sont de 93,957 et 93,630. La Radeon produit 39,09 Mo pour l’animation de 37,03 Mo. Cette copie serait refusée avec un gain minimal positif.
 
-La RTX calcule VMAF CUDA même pour l’encodeur AMD. Pendant les essais avant correction de l’arrondi, sur les mêmes flux Q29 et Q30 avec NVENC, le lot a pris 70,94 s avec calcul CPU, 53,57 s avec CUDA et 34,19 s en Rapide avec CUDA sans contrôle final. Ces durées incluent les étapes communes. Vérification indépendante hors chronométrage par libvmaf CPU une image sur douze et SSIM sur toutes les images, avec réutilisation des mesures par empreinte. Écart absolu CUDA/CPU inférieur à 0,01 point ici. Les résultats ne prédisent ni les performances hors plafond CPU ni celles de nouveaux films. Voir [le module CUDA](docs/vmaf-cuda.md).
+La RTX calcule VMAF CUDA même pour l’encodeur AMD. Pendant les essais avant correction de l’arrondi, sur les mêmes flux Q29 et Q30 avec NVENC, le lot a pris 70,94 s avec calcul CPU, 53,57 s avec CUDA et 34,19 s en Rapide avec CUDA sans contrôle final. Ces durées incluent les étapes communes. Vérification indépendante hors chronométrage par libvmaf CPU une image sur douze et SSIM sur toutes les images, avec réutilisation des mesures par empreinte. Écart absolu CUDA/CPU inférieur à 0,01 point ici. Les résultats ne prédisent ni les performances hors plafond CPU ni celles de nouveaux films. Voir [le module CUDA](vmaf-cuda.md).
 
 ## Historique 1.12.0 · validation locale du 18 décembre 2026
 
@@ -77,7 +77,7 @@ La RTX calcule VMAF CUDA même pour l’encodeur AMD. Pendant les essais avant c
 | --- | --- | --- |
 | Windows x64 | Studio portable, CLI et installateur NSIS non signés | Moteur, WebView2, FFmpeg et paquet extrait vérifiés sur le PC de développement. Installation et désinstallation complètes à tester sur un profil propre. |
 | macOS | Configuration Tauri pour .app et .dmg | Construction et exécution natives à réaliser. Aucune signature ni notarisation. |
-| Linux x86-64 | CLI 1.7 de test et images Podman | [Intel Arc A770 sous Bazzite](docs/linux-intel.md) avec H.264, HEVC et AV1 sur Quick Sync et VA-API. Bureau Tauri et paquet .deb à vérifier. |
+| Linux x86-64 | CLI 1.7 de test et images Podman | [Intel Arc A770 sous Bazzite](linux-intel.md) avec H.264, HEVC et AV1 sur Quick Sync et VA-API. Bureau Tauri et paquet .deb à vérifier. |
 
 L’application utilise le sélecteur natif IFileOpenDialog de Windows, osascript sur macOS ou Zenity sur Linux. La saisie du chemin absolu reste disponible. L’ouverture des copies nécessite Explorer, open ou xdg-open. Sur macOS, la recherche de FFmpeg et FFprobe couvre aussi /opt/homebrew/bin, /usr/local/bin et /opt/local/bin.
 
@@ -107,7 +107,7 @@ Même lot que le comparatif de qualité précédent. Deux extraits vidéo seuls 
 
 NVENC a retenu Q31 pour les deux films, avec 92,22 et 92,72. AMF a retenu Q25 puis Q27, avec 93,42 et 93,63. Le lot double a affecté l’animation à NVENC et le film à AMF. La copie AMF de l’animation a dépassé l’original, 39,09 Mo contre 37,03 Mo. Le seuil de gain par défaut l’écarte. Avec la cible à 92, Q26 sur AMF donnait 91,962 et a été écarté sans arrondir.
 
-Les estimations sur extraits peuvent diverger sensiblement du fichier complet. Le contrôle final l’emporte. Le test CPU de `test-formats.mjs` vérifie la qualité mesurée, le gain minimal et la conservation de la source lorsque libvmaf est disponible. Les tests CLI et les profils couvrent les combinaisons incompatibles et le profil partagé.
+Les estimations sur extraits peuvent diverger sensiblement du fichier complet. Le contrôle final l’emporte. Le test CPU de `tests/test-formats.mjs` vérifie la qualité mesurée, le gain minimal et la conservation de la source lorsque libvmaf est disponible. Les tests CLI et les profils couvrent les combinaisons incompatibles et le profil partagé.
 
 ## Débit Windows de la 1.11.0
 
@@ -156,11 +156,11 @@ Ces durées dépendent des pilotes, du contenu et des réglages. Elles ne mesure
 
 ## Vérifications de la 1.10.0
 
-Exécuter `node test-scan.mjs bin/frametuck.exe` sur Windows. Le test isole les réglages, vérifie le premier passage, la réutilisation, une modification, une entrée endommagée et la désactivation du cache. Le temps moteur exclut le lancement, les miniatures et le rendu. Les essais CPU ne valident pas les pilotes de décodage matériel.
+Exécuter `node tests/test-scan.mjs bin/frametuck.exe` sur Windows. Le test isole les réglages, vérifie le premier passage, la réutilisation, une modification, une entrée endommagée et la désactivation du cache. Le temps moteur exclut le lancement, les miniatures et le rendu. Les essais CPU ne valident pas les pilotes de décodage matériel.
 
 ## Vérifications de la 1.9.0
 
-- `node test-formats.mjs bin/frametuck.exe` produit ses propres sources temporaires. FFmpeg décode les sorties. Le test vérifie AV1 et VP9 avec Opus, la conversion SubRip vers WebVTT, MOV, une vidéo portrait avec et sans réencodage et la restauration octet par octet après remplacement en WebM ou MOV. Les empreintes des flux H.264 et AAC d’un remux MP4 vers MOV sont comparées séparément.
+- `node tests/test-formats.mjs bin/frametuck.exe` produit ses propres sources temporaires. FFmpeg décode les sorties. Le test vérifie AV1 et VP9 avec Opus, la conversion SubRip vers WebVTT, MOV, une vidéo portrait avec et sans réencodage et la restauration octet par octet après remplacement en WebM ou MOV. Les empreintes des flux H.264 et AAC d’un remux MP4 vers MOV sont comparées séparément.
 - Les sources SDR, PQ et HLG en 10 bits sont converties en HEVC sur CPU. FFprobe contrôle format de pixel, primaires, matrice et transfert sur image décodée, ainsi que les valeurs de mastering et de luminosité de la source HDR10. Le test Rust avec `TEST_HDR=1` ouvre la miniature, les images de comparaison et les deux extraits vidéo SDR.
 - Trois rotations (90°, 180°, 270°) ont été contrôlées avec le profil MOV sur processeur. La comparaison SSIM des images affichées de ce motif synthétique donne respectivement 0,9938, 0,9935 et 0,9936. Un fichier avec des métadonnées de mastering sans transfert HDR reconnu est refusé.
 - Le studio Windows lancé dans un dossier de test avec `portable.ini` crée son stockage local sous `FrameTuckData/WebView/EBWebView`. La CLI dans un sous-dossier `bin` lit un profil partagé via le marqueur et le dossier FrameTuckData. Les tests d’interface passent d’un format à l’autre et contrôlent les réglages désactivés et les options numériques.
@@ -179,27 +179,27 @@ Exécuter `node test-scan.mjs bin/frametuck.exe` sur Windows. Le test isole les 
 - Le test de la CLI compare les chargements par nom, chemin `.ftprofile` et ancien fichier JSON. Le test du studio couvre les contrôles de premier lancement, l’ajout et le retrait d’un dossier partagé, la préparation d’une commande et la sélection. La WebView native vérifie également le rejet d’un profil erroné et la génération d’une commande en mode copie avec un instantané isolé.
 - Un essai avec un répertoire de configuration temporaire a chargé **Archive 96** par son nom dans la CLI. Un second essai a utilisé le fichier de réglages créé dans la WebView pour compresser **01 - Mouvement.mp4** avec NVENC. Le décodage intégral de la copie a réussi et le SHA-256 de la source est resté identique.
 - Le paquet Windows est construit avec des chemins de compilation remappés. Le contrôle local recherche le nom de l’utilisateur, son dossier personnel et le répertoire du projet dans le portable, la CLI et le programme extrait de l’installateur. Les rapports d’activité JSON peuvent contenir des chemins locaux.
-- La [présentation HyperFrames](packaging/film/README.md) utilise les quatre plans fixes de démonstration. La piste vidéo contient 900 images à 30 images/s en 1 920 × 1 080. Le son original est en AAC stéréo à 48 kHz. Le décodage complet du MP4 a réussi.
+- La [présentation HyperFrames](../packaging/film/README.md) utilise les quatre plans fixes de démonstration. La piste vidéo contient 900 images à 30 images/s en 1 920 × 1 080. Le son original est en AAC stéréo à 48 kHz. Le décodage complet du MP4 a réussi.
 - Sur Windows, `cargo check` vérifie la CLI pour les deux cibles macOS. Les résultats Linux documentés concernent la 1.7. Aucun essai de la 1.8 sur un NAS ou sur un système macOS natif.
 
 ## Vérifications de la 1.7.0
 
 - Tests Rust répartis entre le binaire desktop (23), la bibliothèque partagée (4) et la CLI (1). Le test de surveillance vérifie également une disparition suivie d’une nouvelle arrivée au même chemin.
-- Le test `test-cli.mjs` utilise une mire H.264 temporaire et un fichier illisible. Il vérifie la sortie JSON, les erreurs, le filtrage des sous-dossiers, l’estimation SSIM, deux conversions simultanées, le saut des copies présentes, une destination vide, la limite de 1 Mo, les profils importés et la restauration octet par octet. Avec `TEST_WATCH=1`, la CLI de diffusion a traité une nouvelle vidéo après le délai de stabilité.
+- Le test `tests/test-cli.mjs` utilise une mire H.264 temporaire et un fichier illisible. Il vérifie la sortie JSON, les erreurs, le filtrage des sous-dossiers, l’estimation SSIM, deux conversions simultanées, le saut des copies présentes, une destination vide, la limite de 1 Mo, les profils importés et la restauration octet par octet. Avec `TEST_WATCH=1`, la CLI de diffusion a traité une nouvelle vidéo après le délai de stabilité.
 - Sur les vidéos de démonstration, `estimate Essai --recursive --smart --json` a estimé trois vidéos et ignoré la mire compacte. Un autre lot en H.264 avec `--gpu dual --min-gain 0` a traité Mouvement avec NVENC et Couleurs avec AMF. Les deux copies ont passé un décodage complet. Leur taille cumulée était inférieure de 27 155 705 octets à celle des deux sources. Les empreintes des sources sont restées identiques.
 - Un événement Windows Ctrl+Pause envoyé au groupe d’un encodage CPU en cours a produit le code 130 et aucun fichier partiel. La relance en mode copie se base sur les chemins des sorties ordinaires non vides. Elle ne vérifie pas le contenu d’une ancienne copie.
 - L’arbre Cargo de `frametuck` compilé seul exclut Tauri et la WebView. `cargo check` a réussi pour les cibles macOS Intel et Apple Silicon depuis Windows. La CLI Linux et les images CPU et Intel ont ensuite été vérifiées sous Podman sur un second poste. L’exécution native sur Mac et les essais avec Docker Engine restent à réaliser.
 
 ## Ajouts vérifiés pour la 1.6.0
 
-- [Parcours illustré](design-qa.md). Le test initial sur la 1.5 revenait au premier fichier après le passage par la liste. La suite actuelle conserve l’identifiant, l’instant et l’aperçu. Elle vérifie aussi que le choix d’une autre vidéo dans la liste ne modifie pas les cases cochées.
+- [Parcours illustré](../design-qa.md). Le test initial sur la 1.5 revenait au premier fichier après le passage par la liste. La suite actuelle conserve l’identifiant, l’instant et l’aperçu. Elle vérifie aussi que le choix d’une autre vidéo dans la liste ne modifie pas les cases cochées.
 - Le test d’interface ouvre les réglages, vérifie que le lecteur est utilisable, compare un deuxième profil et applique le résultat. Un compteur contrôle la réutilisation de la paire d’images lorsque la vidéo, la position et les paramètres sont identiques.
 - Le pont de test simule la sélection d’une destination et l’ouverture du dossier de sortie. Il vérifie la désactivation du remplacement en présence d’une destination personnalisée et le retour à la destination par défaut. Le gestionnaire de fichiers réel reste à vérifier sur chaque système.
 - La fenêtre native Windows vérifie le passage Studio → Liste → Studio, l’ouverture du comparateur avec un véritable échantillon FFmpeg et la lecture. Les tests de conversion et de restauration ont été rejoués sur les vidéos synthétiques. Le journal du dernier lot indique une copie et une vidéo écartée. 22,14 Mo et 21,1 Mio expriment le même gain potentiel arrondi dans deux unités différentes.
 
 ## Ajouts vérifiés pour la 1.5.0
 
-- [Comparaison visuelle de la 1.5](docs/vision/side.png) sur le studio à 1 487 × 1 058, 1 200 × 800 et 920 × 620. Les captures utilisent des données simulées pour conserver la même composition. Les deux thèmes et les dix langues font partie des contrôles d’interface.
+- [Comparaison visuelle de la 1.5](vision/side.png) sur le studio à 1 487 × 1 058, 1 200 × 800 et 920 × 620. Les captures utilisent des données simulées pour conserver la même composition. Les deux thèmes et les dix langues font partie des contrôles d’interface.
 - Les tests du studio couvrent les vignettes, la sélection indépendante, les trois profils, le changement de position, l’invalidation d’une estimation, les paramètres de sortie, le retour à la file et le signalement d’une taille incorrecte.
 - Le test natif Windows utilise FFmpeg pour encoder un aperçu H.264 sur processeur, revenir à l’original et lire un extrait dans WebView2. La suite vérifie ensuite la comparaison de profils, l’encodage, le remplacement et la restauration dans un répertoire temporaire.
 - Les quatre vidéos du dossier Dolomites contiennent des images fixes. Elles servent à examiner l’interface et ne conviennent pas pour mesurer une compression représentative de vidéos en mouvement. Les essais de conversion utilisent les séquences synthétiques animées du dossier Essai.
@@ -262,7 +262,7 @@ Sous Windows, `.\packaging\verify.ps1 -Native -Gpu` regroupe les contrôles avec
 
 `npm run test:formats` construit la CLI et exécute les essais de formats avec FFmpeg, FFprobe, libx264, libx265, libvpx, libaom et libopus. Pour inclure les aperçus HDR dans les tests Rust, définir `TEST_HDR=1` avec les filtres zscale et tonemap disponibles.
 
-`npm run build` appelle le CLI Tauri du projet et produit un paquet local pour l’hôte dans `target/release/bundle`. Le premier passage peut télécharger des outils de construction. Le workflow [desktop.yml](.github/workflows/desktop.yml) prépare des contrôles sur les trois systèmes si le projet est ultérieurement hébergé. Il s’applique aux propositions de modifications, aux envois sur main ou master et aux lancements manuels. Les archives CI sont réservées au lancement manuel. Il n’a pas été exécuté à distance. Il ne crée aucune publication GitHub.
+`npm run build` appelle le CLI Tauri du projet et produit un paquet local pour l’hôte dans `target/release/bundle`. Le premier passage peut télécharger des outils de construction. Le workflow [desktop.yml](../.github/workflows/desktop.yml) prépare des contrôles sur les trois systèmes si le projet est ultérieurement hébergé. Il s’applique aux propositions de modifications, aux envois sur main ou master et aux lancements manuels. Les archives CI sont réservées au lancement manuel. Il n’a pas été exécuté à distance. Il ne crée aucune publication GitHub.
 
 ## Former les archives Windows
 
@@ -280,7 +280,7 @@ Vérifier le geste de glisser-déposer depuis l’explorateur de chaque système
 
 ## Mentions et redistribution
 
-Le fichier [LICENSE](LICENSE) couvre le code de FrameTuck. Les paquets Windows ne contiennent ni FFmpeg ni FFprobe. La recette Docker installe le paquet FFmpeg de Debian pendant la construction de l’image. Leurs conditions dépendent de la compilation utilisée. Voir les [informations de FFmpeg](https://ffmpeg.org/legal.html).
+Le fichier [LICENSE](../LICENSE) couvre le code de FrameTuck. Les paquets Windows ne contiennent ni FFmpeg ni FFprobe. La recette Docker installe le paquet FFmpeg de Debian pendant la construction de l’image. Leurs conditions dépendent de la compilation utilisée. Voir les [informations de FFmpeg](https://ffmpeg.org/legal.html).
 
 Le script `node packaging/notices.mjs` rassemble les textes fournis par les dépendances Rust du système hôte, y compris les outils de compilation, avec les liens vers leurs distributions de sources. Le script de construction régénère cet inventaire avant l’empaquetage. Pour Windows, cinq archives demandent une vérification complémentaire dans les projets d’origine, car aucun texte de licence distinct n’a été trouvé à leur racine. Il s’agit de alloc-stdlib, selectors, webview2-com, webview2-com-macros et webview2-com-sys. Cette collecte ne remplace pas un contrôle de redistribution.
 

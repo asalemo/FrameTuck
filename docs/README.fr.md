@@ -1,6 +1,6 @@
 # FrameTuck
 
-[English](README.md) · [Télécharger la version 1.25.1](https://github.com/asalemo/fremtok/releases/tag/v1.25.1) · [Historique](CHANGELOG.md)
+[English](../README.md) · [Télécharger la version 1.25.1](https://github.com/asalemo/fremtok/releases/tag/v1.25.1) · [Historique](../CHANGELOG.md)
 
 FrameTuck est né d’un besoin simple. Mes vidéos prenaient trop de place sur mon serveur et je voulais pouvoir les compresser sans vérifier à la main des centaines de fichiers.
 
@@ -23,7 +23,7 @@ FrameTuck compare trois extraits si les mesures locales de vidéos similaires ne
 ## Pour aller plus loin
 
 - [Commandes, profils et automatisation](CLI.fr.md)
-- [NAS, Docker et Raspberry Pi](docs/nas.md) · [Intel sous Linux](docs/linux-intel.md)
-- [Contribuer](CONTRIBUTING.md) · [Licence MIT](LICENSE) · [Composants tiers](THIRD-PARTY-NOTICES.txt)
+- [NAS, Docker et Raspberry Pi](nas.fr.md) · [Intel sous Linux](linux-intel.fr.md)
+- [Contribuer](../CONTRIBUTING.md) · [Licence MIT](../LICENSE) · [Composants tiers](../THIRD-PARTY-NOTICES.txt)
 
 Le projet utilise Rust et Tauri. Cette publication fournit des exécutables Windows x64. Des paquets Linux x64 et macOS Apple Silicon sont également disponibles.

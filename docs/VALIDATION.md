@@ -2,7 +2,7 @@
 
 [Historical measurements in French](VALIDATION.fr.md) · [GitHub Actions](https://github.com/asalemo/fremtok/actions/workflows/desktop.yml)
 
-Use stable Rust with rustfmt and Clippy, Node.js 22, npm, FFmpeg and FFprobe. The desktop app needs the Tauri v2 build dependencies for your platform. On macOS install Homebrew `ffmpeg-full` and put its bin directory first on PATH. The test suite uses CPU AV1 encoding. See the [workflow](.github/workflows/desktop.yml) for Linux packages and exact build commands.
+Use stable Rust with rustfmt and Clippy, Node.js 22, npm, FFmpeg and FFprobe. The desktop app needs the Tauri v2 build dependencies for your platform. On macOS install Homebrew `ffmpeg-full` and put its bin directory first on PATH. The test suite uses CPU AV1 encoding. See the [workflow](../.github/workflows/desktop.yml) for Linux packages and exact build commands.
 
 ```sh
 npm ci
@@ -12,7 +12,7 @@ cargo clippy --locked --all-targets --features smoke -- -D warnings
 cargo clippy --locked -p frametuck --all-targets -- -D warnings
 cargo test --locked --workspace
 npm run build:cli
-node test-cli.mjs target/release/frametuck
+node tests/test-cli.mjs target/release/frametuck
 npm test
 npm run build
 ```

@@ -24,7 +24,7 @@ Chaque copie a été contrôlée avec FFprobe (codec, résolution, durée, son A
 - Avec `--target-size 2MB`, la sortie MP4 pèse 1 974 746 octets sous Quick Sync et 1 811 736 sous VA-API. Le mode automatique a choisi VA-API. Chaque fichier a été décodé intégralement.
 - Avec `--smart --min-ssim 0.96 --min-gain 20 --gpu auto`, le moteur a choisi VA-API et produit une copie plus petite de 8 372 807 octets.
 - Le [profil Archive 96](../examples/profiles/archive-96.json) a été accepté par le code d’import du studio, lu par la CLI Windows avec NVENC et transféré à l’identique sur Bazzite. Sous Linux, la CLI a utilisé VA-API. La vidéo obtenue a passé le décodage complet. Le choix du GPU est automatique et le transfert du fichier reste manuel.
-- Les tests du catalogue Rust et la suite `test-cli.mjs` avec `TEST_WATCH=1` ont réussi sous Linux. Ils couvrent notamment l’estimation, la récursivité, les erreurs, les profils importés, les copies existantes, la surveillance et la restauration octet par octet d’un original temporaire.
+- Les tests du catalogue Rust et la suite `tests/test-cli.mjs` avec `TEST_WATCH=1` ont réussi sous Linux. Ils couvrent notamment l’estimation, la récursivité, les erreurs, les profils importés, les copies existantes, la surveillance et la restauration octet par octet d’un original temporaire.
 
 ## Reproduire sur des médias synthétiques
 

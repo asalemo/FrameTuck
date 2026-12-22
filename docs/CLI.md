@@ -1,6 +1,6 @@
 # FrameTuck CLI 1.25.1
 
-[Français](CLI.fr.md) · [NAS and containers](docs/nas.md) · [Intel on Linux](docs/linux-intel.md)
+[Français](CLI.fr.md) · [NAS and containers](nas.md) · [Intel on Linux](linux-intel.md)
 
 Extract the Windows CLI ZIP or the Linux or macOS tar archive. Use `.\bin\frametuck.exe` on Windows or `./FrameTuck/bin/frametuck` on Unix. The examples below assume the binary is on your PATH. FFmpeg and FFprobe must be available together.
 
@@ -32,7 +32,7 @@ The second example requires NVENC and AMD AMF. For SDR files of at least six sec
 
 Read `calibration.forecasts.nvenc` and `calibration.forecasts.amf` for each encoder's quality setting, projected bytes including secondary streams and estimated SSIM. An AMD setting can be shown even if rejected. A null `calibration.quality` means NVENC was selected. The video sample size ratio must fall within 0.90–1.10 and the SSIM drop must not exceed 0.003. These are sample comparisons, not full-file guarantees.
 
-Use `--no-learning` to disable calibration history. Choose `--min-vmaf 92` or `--min-ssim 0.96` instead of fixed-quality matching if you need a quality target. VMAF requires a suitable build of FFmpeg or the [optional CUDA worker](docs/vmaf-cuda.md). Full verification takes longer. Hardware decoding, encoding and metric computation are separate operations.
+Use `--no-learning` to disable calibration history. Choose `--min-vmaf 92` or `--min-ssim 0.96` instead of fixed-quality matching if you need a quality target. VMAF requires a suitable build of FFmpeg or the [optional CUDA worker](vmaf-cuda.md). Full verification takes longer. Hardware decoding, encoding and metric computation are separate operations.
 
 ## Replacement and recovery
 

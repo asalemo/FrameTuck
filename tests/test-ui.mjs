@@ -7,9 +7,9 @@ const server=createServer(async(req,res)=>{
   const asset=/^\/assets\/[a-z\-0-9]+\.(?:woff2|svg)$/.test(req.url)
   const file=asset?req.url.slice(1):({'/studio.css':'studio.css','/studio.js':'studio.js','/':'index.html','/backups.js':'backups.js','/advisor.js':'advisor.js','/services.js':'services.js','/replacement.js':'replacement.js','/desktop.js':'desktop.js','/compare.js':'compare.js','/translations.js':'translations.js','/workflows.js':'workflows.js','/automation.js':'automation.js','/app.js':'app.js','/watch.js':'watch.js','/i18n.js':'i18n.js','/session.js':'session.js','/library.js':'library.js','/presets.js':'presets.js','/profiles.js':'profiles.js','/style.css':'style.css'})[req.url]
   if(!file){res.writeHead(404).end();return}
-  if(asset){res.setHeader('content-type',file.endsWith('.svg')?'image/svg+xml':'font/woff2');res.end(await readFile(new URL('./ui/'+file,import.meta.url)));return}
+  if(asset){res.setHeader('content-type',file.endsWith('.svg')?'image/svg+xml':'font/woff2');res.end(await readFile(new URL('../ui/'+file,import.meta.url)));return}
   res.setHeader('content-type',({'html':'text/html','css':'text/css','js':'text/javascript'})[file.split('.')[1]]+'; charset=utf-8')
-  res.end(await readFile(new URL('./ui/'+file,import.meta.url)))
+  res.end(await readFile(new URL('../ui/'+file,import.meta.url)))
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 let browser
@@ -325,7 +325,7 @@ try{
    await page.goto('http://127.0.0.1:'+server.address().port)
    assert(await page.isDisabled('#start'))
    assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight))
-   if(width===1160)await page.screenshot({path:'preview.png'})
+   if(width===1160)await page.screenshot({path:'target/preview.png'})
    if(await page.isVisible('#welcomeFolder'))await page.click('#libraryToggle')
    await page.click('#pickFile')
    assert.equal(await page.locator('.row').count(),1)
@@ -466,7 +466,7 @@ try{
    await page.click('#videoTab')
    await page.locator('[name=q][value="24"] + span').click()
    await page.click('#advancedTab')
-   if(width===1160)await page.screenshot({path:'queue.png'})
+   if(width===1160)await page.screenshot({path:'target/queue.png'})
    await page.click('#all');await page.click('#smart')
    const hardware=await page.evaluate(()=>/Mac/.test(navigator.platform)?'videotoolbox':'amf')
    await page.selectOption('#engine',hardware)
@@ -542,7 +542,7 @@ try{
    assert.equal(await page.evaluate(()=>localStorage.getItem('squeeze.sessions.v1')),stored)
    assert.match(await page.locator('.row .state').filter({hasText:'SSIM'}).first().textContent(),/0.977/)
    assert.match(await page.locator('.row .state').filter({hasText:'SSIM'}).first().textContent(),/NVENC · Q28.*0.9780.*AMF · Q27.*0.9770/s)
-   if(width===1160)await page.screenshot({path:'estimates.png'})
+   if(width===1160)await page.screenshot({path:'target/estimates.png'})
    await page.selectOption('#threshold','98')
    assert.equal(await page.locator('.row .state').filter({hasText:'SSIM'}).count(),0)
    await page.selectOption('#threshold','96')

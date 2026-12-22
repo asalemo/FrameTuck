@@ -22,7 +22,7 @@ The package is built on Ubuntu 24.04. Install the local file with apt so it can 
 sudo apt install ./FrameTuck-1.25.1-Linux-x64.deb
 ```
 
-For servers, use the separate CLI archive or the [container guide](docs/nas.md). The desktop package requires a graphical session.
+For servers, use the separate CLI archive or the [container guide](nas.md). The desktop package requires a graphical session.
 
 ### macOS on Apple Silicon
 
