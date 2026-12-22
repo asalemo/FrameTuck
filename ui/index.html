@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FrameTuck</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script defer src="translations.js"></script><script defer src="i18n.js"></script><script defer src="watch.js"></script><script defer src="session.js"></script><script defer src="library.js"></script><script defer src="presets.js"></script><script defer src="profiles.js"></script><script defer src="compare.js"></script><script defer src="desktop.js"></script><script defer src="replacement.js"></script><script defer src="backups.js"></script><script defer src="advisor.js"></script><script defer src="services.js"></script><script defer src="studio.js"></script><script defer src="workflows.js"></script><script defer src="automation.js"></script><script defer src="app.js"></script></head>
+<body class="studio">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5q0-1 1-1h6l3 3h7q1 0 1 1v11q0 1-1 1H4q-1 0-1-1Zm0-9h18"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+</defs></svg>
+<header>
+<div class="brand"><i class="glyph logo" aria-hidden="true"></i>FrameTuck</div>
+<nav id="views">
+  <button id="studioTab" class="plain" aria-controls="studio" aria-pressed="true"><i class="glyph movie"></i>Conversion</button>
+  <button id="libraryToggle" class="plain" aria-controls="library" aria-pressed="false" title="Vidéos à convertir"><i class="glyph listGlyph"></i>Liste<span id="clipCount"></span></button>
+</nav>
+<button id="sourceFolder" class="plain" title="Vidéos à convertir"><i class="glyph folder"></i><span id="folderLabel"></span></button>
+<button id="watch" disabled>Surveiller</button><button id="history">Historique</button><button id="open"><i class="glyph folder"></i>Voir les copies</button>
+<button id="addMedia" class="plain" aria-expanded="false" aria-controls="addOptions"><i class="glyph plus"></i>Ajouter</button>
+<button id="appMenu" class="plain" aria-label="Préférences" title="Préférences" aria-expanded="false" aria-controls="preferences"><i class="glyph more"></i></button>
+</header>
+<div id="addOptions" hidden>
+<button id="addFile"><i class="glyph movie"></i>Choisir une vidéo</button>
+<button id="addFolder"><i class="glyph folder"></i>Choisir un dossier</button>
+<label><input type="checkbox" id="addRecursive" checked> Inclure les sous-dossiers</label>
+<button id="changeMedia">Fichier ou dossier</button>
+</div>
+<div id="preferences" hidden>
+<h2>Préférences</h2>
+<label>Langue<select id="lang" aria-label="Langue"><option value="system">Système</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="id">Bahasa Indonesia</option><option value="zh">简体中文</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="ur">اردو</option></select></label>
+<label>Thème<select id="theme"><option value="system">Système</option><option value="dark">Sombre</option><option value="light">Clair</option></select></label>
+<label>Interface<select id="layout"><option value="full">Complète</option><option value="simple">Simplifiée</option></select></label>
+<label>Notifications système<input type="checkbox" id="notifications"></label>
+<nav id="shortcuts">
+<button id="studioHistory">Historique</button><button id="studioCopies">Voir les copies</button><button id="studioAssistant">Aide au choix</button><button id="studioEstimate">Estimer</button><button id="studioWatch">Surveiller</button><button id="goBackups">Sauvegardes</button><button id="goQueue">Organiser</button><button id="goPreview">Comparer</button><button id="goStats">Statistiques</button><button id="goProfiles">Profils personnalisés</button><button id="goCommand">Commande CLI</button><button id="goSetup">Premiers pas</button><button id="goSupport">Diagnostic</button><button id="goUpdates">Mises à jour</button><button id="about">À propos</button></nav>
+<button class="local" id="health" title="Moteur vidéo"><i></i> Moteur vidéo</button>
+</div>
+<main>
+<div id="studio">
+  <div id="viewport">
+    <div id="scanFeed" hidden><div><h2>Analyse en cours…</h2><p id="scanStats"></p><ol id="scanNames"></ol></div></div>
+    <div id="welcome">
+      <i class="glyph movie" aria-hidden="true"></i>
+      <h2 id="welcomeTitle">Dépose tes vidéos ici</h2>
+      <p id="welcomeNote">Une ou plusieurs vidéos, des dossiers ou les deux.</p>
+      <div class="sources">
+        <button id="welcomeFile"><i class="glyph movie"></i>Choisir une vidéo</button>
+        <button id="welcomeFolder" class="accent"><i class="glyph folder"></i>Choisir un dossier</button>
+      </div>
+      <button id="welcomeList" class="link" hidden>Vidéos à convertir</button>
+      <label><input id="welcomeRecursive" type="checkbox" checked> Inclure les sous-dossiers</label>
+      <div class="welcomeLinks"><button id="typePath" class="link" aria-keyshortcuts="Control+L Meta+L">Saisir un chemin</button><button id="firstRun" class="link" hidden>Premiers pas</button></div>
+    </div>
+    <div id="screen" hidden>
+      <img id="poster" alt="">
+      <video id="screenVideo" muted playsinline hidden></video>
+      <div id="ab" role="group" aria-label="Comparaison des profils">
+        <button id="viewOriginal" aria-pressed="true">Original</button>
+        <button id="viewEncoded" aria-pressed="false">Aperçu</button>
+      </div>
+      <button id="screenCancel">Arrêter</button>
+      <div id="screenNote" role="status" hidden></div>
+      <div id="transport" dir="ltr">
+        <button id="screenPlay" class="plain" title="Lire un extrait" aria-label="Lire un extrait"><i class="glyph play"></i></button>
+        <input type="range" min="0" max="1000" step="1" value="500" id="timeRail" aria-label="Passage">
+        <progress id="railPlayed" aria-hidden="true" max="1" value="1"></progress><span id="timeLabel"></span>
+        <button class="plain" id="fullScreen" title="Plein écran" aria-label="Plein écran"><i class="glyph logo"></i></button>
+      </div>
+    </div>
+  </div>
+  <div id="filmstrip" aria-label="Vidéos">
+    <button id="prevFilm" aria-label="Précédent" class="plain" hidden><i class="glyph previous"></i></button>
+    <div id="films"></div>
+    <button id="nextFilm" aria-label="Suivant" class="plain" hidden><i class="glyph next"></i></button>
+  </div>
+  <div id="profileBar">
+    <span>Profil</span>
+    <div id="quickProfiles" role="group" aria-label="Profil">
+      <button id="quickArchive" class="plain" data-profile="archive">Archivage</button>
+      <button id="quickBalanced" class="plain" data-profile="balanced">Équilibré</button>
+      <button id="quickCompact" class="plain" data-profile="compact">Compact</button>
+    </div>
+    <span id="spec" dir="ltr"></span>
+    <button id="studioCompare" class="plain"><i class="glyph columns"></i>Comparer</button>
+    <button id="settingsToggle" class="plain" aria-expanded="false" aria-controls="inspector"><i class="glyph dock"></i>Réglages</button>
+  </div>
+  <div id="batchResult" hidden>
+    <span id="resultText" role="status"></span>
+    <button class="link" id="resultList">Résultats</button>
+    <button class="link" id="compareCopy" hidden>Comparer</button><button id="resultOpen"><i class="glyph folderOpen"></i>Voir les copies</button>
+    <button class="plain" id="dismissResult" aria-label="Fermer"><i class="glyph closeGlyph"></i></button>
+  </div>
+</div>
+<section id="library">
+<div class="top"><h1>Vidéos à convertir</h1><button id="restore" class="link" hidden>Conversion interrompue</button><button id="queue" class="link" hidden>Organiser</button><span id="total">0 fichiers</span></div>
+<div id="dependencyWarning" role="alert" hidden><span></span> <button id="helpTools" class="link">Moteur vidéo</button></div>
+<form><input id="path" dir="ltr" aria-label="Fichier ou dossier" placeholder="Fichier ou dossier" spellcheck="false"><button id="browseFile" type="button" aria-label="Choisir une vidéo" title="Choisir une vidéo"><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M10 11v6l5-3z"/></svg></button><button id="browse" type="button" aria-label="Choisir un dossier" title="Choisir un dossier"><svg><use href="#folder"/></svg></button><button id="append" type="button" aria-pressed="false" title="Ajouter à la file" aria-label="Ajouter à la file" hidden>+</button><button id="scan">Analyser</button></form>
+<div class="sourceOptions"><label><input id="recursive" type="checkbox" checked> Inclure les sous-dossiers</label>
+<div id="outputControls"><button class="link" id="destination" title="Dossier de sortie"><i class="glyph folder"></i><span id="outputCaption">Sortie</span><span id="outputName">À côté des originaux</span></button>
+<button id="resetOutput" title="Réinitialiser" aria-label="Réinitialiser" hidden><i class="glyph closeGlyph"></i></button></div></div>
+<div id="watchInfo" hidden><span></span><button class="link" id="endWatch">Désactiver</button></div>
+<div id="filters" hidden>
+<input id="search" type="search" placeholder="Rechercher une vidéo…" aria-label="Rechercher une vidéo">
+<select id="filter" aria-label="Filtrer par état"><option value="all">Tous les états</option><option value="recommended">Conseillées</option><option value="selected">Cochées</option><option value="large">Plus de 1 Gio</option><option value="excluded">Exclues</option></select>
+<select id="sourceCodec" aria-label="Codec source"><option value="">Tous les codecs</option></select>
+<select id="sort" aria-label="Trier"><option value="name">Nom</option><option value="size">Taille ↓</option><option value="seconds">Durée ↓</option><option value="rate">Débit ↓</option><option value="manual">Ordre manuel</option></select>
+</div>
+<div class="tools"><label><input id="all" type="checkbox"> Tout cocher</label><button id="stats" class="link" hidden>Statistiques</button><button class="link" id="advisor" disabled>Aide au choix</button><button class="link" id="smart">Sélection conseillée</button></div>
+<div class="list" aria-label="Vidéos">
+<div id="empty">
+<i class="glyph movie art"></i>
+<h2 id="emptyTitle">Dépose tes vidéos ici</h2><p id="emptyText">Une ou plusieurs vidéos, des dossiers ou les deux.</p>
+<div class="sources"><button id="pickFile"><svg><use href="#play"/></svg>Choisir une vidéo</button><button id="pick" class="accent"><svg><use href="#folder"/></svg>Choisir un dossier</button></div>
+</div>
+<p id="noMatch" hidden>Aucun résultat pour ces filtres.</p><div id="rows"></div></div>
+</section>
+<div id="inspector"><aside id="settingsPane"><h2><svg><use href="#tune"/></svg>Réglages de sortie<button id="hideInspector" class="plain" aria-label="Fermer"><i class="glyph closeGlyph"></i></button></h2>
+<div class="tabs"><button id="videoTab" aria-pressed="true" aria-controls="videoSettings">Vidéo</button><button id="trackTab" aria-pressed="false" aria-controls="trackSettings">Pistes</button><button id="advancedTab" aria-pressed="false" aria-controls="advancedSettings">Avancé</button></div>
+<div class="split"><label for="preset">Profil</label><button class="link" id="manage">Gérer</button></div>
+<select id="preset" aria-label="Profil"><option value="">Réglages manuels</option><option value="archive">Archivage · H.265</option><option value="balanced" selected>Équilibré · H.265</option><option value="compact">Compact · H.265</option><option value="share">Partage rapide · 720p</option><option value="mobile">Mobile · 1080p</option><option value="discord">Discord · 20 Mo</option><option value="av1">Compact · AV1</option><option value="convert">Conversion · MP4</option><option value="webm">WebM · AV1 + Opus</option><option value="vp9">WebM · VP9 + Opus</option><option value="mov">MOV · H.264</option><option value="remux">Remux · MKV</option></select>
+<div id="videoSettings" class="settings">
+<div class="grid">
+<label>Conteneur<select id="format"><option value="mkv">MKV</option><option value="mp4">MP4</option><option value="webm">WebM</option><option value="mov">MOV</option></select></label>
+<label>Vidéo<select id="codec"><option value="hevc">H.265</option><option value="h264">H.264</option><option value="av1">AV1</option><option value="vp9">VP9</option><option value="copy">Remux</option></select></label>
+</div>
+
+<label class="resolutionOption">Résolution maximale<select id="limit"><option value="0">Conserver l’originale</option><option value="2160">2160p · 4K</option><option value="1440">1440p · QHD</option><option value="1080">1080p · Full HD</option><option value="720">720p · HD</option><option value="480">480p · SD</option></select></label>
+
+<p id="remuxHint" hidden>Copie des pistes sans réencodage. La taille varie peu.</p>
+<p id="keepWarning" hidden>La copie peut être plus grande que la source.</p>
+<fieldset id="qualities"><legend>Qualité</legend><div class="profiles"><label><input type="radio" name="q" value="21"><span>Fidélité</span></label><label><input type="radio" name="q" value="24" checked><span>Équilibré</span></label><label><input type="radio" name="q" value="27"><span>Compact</span></label></div><label class="fine">Fine <input id="quality" type="range" min="16" max="36" value="24" aria-label="Qualité de compression"> <output id="qnum">24</output> Compacte</label></fieldset>
+<div class="sizeSettings"><label for="target">Taille par vidéo</label><input type="number" id="target" min="1" max="1000000" step="1" placeholder="Aucun"><select id="unit" aria-label="Unité"><option value="MB">Mo</option><option value="MiB">Mio</option></select></div>
+<label id="exactOption" hidden><input type="checkbox" id="exact"> Taille exacte MP4</label>
+<p id="exactHint" hidden>Réserve au maximum 5 % pour atteindre la taille exacte. Sinon, aucune copie.</p>
+<p id="rateNotice" hidden>Le débit cible remplace la qualité. Vérifie le résultat sur un extrait.</p>
+
+</div>
+<div id="trackSettings" class="settings" hidden>
+<label>Pistes audio<select id="audio"><option value="all">Toutes</option><option value="first">Première piste</option><option value="none">Sans audio</option></select></label>
+<label>Format audio<select id="sound"><option value="copy">Copie sans perte</option><option value="aac128">AAC · 128 kb/s · Stéréo</option><option value="aac192">AAC · 192 kb/s · Stéréo</option><option value="opus128">Opus · 128 kb/s · 2.0</option><option value="opus192">Opus · 192 kb/s · 2.0</option></select></label>
+<label>Sous-titres<select id="subtitles"><option value="all">Tous</option><option value="forced">Forcés uniquement</option><option value="first">Première piste</option><option value="none">Sans sous-titres</option></select></label>
+<p>Ces réglages s’appliquent à toutes les vidéos sélectionnées. Pour extraire une piste, ouvre la vidéo dans la liste.</p>
+<p>En MP4, les sous-titres texte sont convertis et peuvent perdre leur mise en forme. Les sous-titres image nécessitent le MKV.</p>
+</div>
+<details id="automation"><summary>Paramètres de conversion</summary>
+<label>Profil<select id="goal"><option value="">Personnalisé</option><option value="archive">Archivage</option><option value="balanced">Économique</option><option value="compact">Espace disque</option><option value="mobile">Compatibilité</option><option value="discord">Partage · 20 Mo</option></select></label>
+<label>Performances<select id="resourceMode"><option value="manual">Réglages manuels</option><option value="eco">Basse consommation</option><option value="quiet">Silencieux</option><option value="normal">Équilibré</option><option value="speed">Performance</option><option value="adaptive">Adaptatif · Windows</option><option value="calibrated">Calibré</option><option value="schedule">Planifié</option></select></label>
+<div id="hours" hidden><input type="time" id="fromHour" aria-label="Début" value="22:00"> – <input type="time" id="toHour" aria-label="Fin" value="07:00"></div>
+<button id="remote" type="button" class="link">Conversion distante · SSH</button>
+<button id="metricAuto" type="button" class="link">Auto · VMAF / SSIM</button>
+<button id="calibrate" class="link" type="button">Tester les performances</button>
+<small id="calibrationInfo" hidden></small>
+<label><input id="thermal" type="checkbox" checked> CPU · NVIDIA · °C / W</label>
+
+<button type="button" class="link" id="review">Écarter les doublons et fichiers compacts</button></details>
+<div id="advancedSettings" class="settings" hidden>
+<label><span class="split">Encodeur<button type="button" class="link" id="diagnostics">Tester le matériel</button></span><select id="engine"><option value="auto">Automatique</option><option value="dual">NVIDIA + AMD · parallèle</option><option value="nvenc">NVIDIA · NVENC</option><option value="amf">AMD · AMF</option><option value="qsv">Intel · Quick Sync</option><option value="v4l2m2m">Linux · V4L2 M2M (H.264)</option><option value="vaapi">Linux · VA-API</option><option value="videotoolbox">Apple · VideoToolbox</option><option value="cpu">Processeur</option></select></label>
+<div class="grid">
+<label>Vitesse d’encodage<select id="speed"><option value="fast">Rapide</option><option value="standard" selected>Standard</option><option value="thorough">Approfondi</option></select></label>
+<label>Gain minimal<select id="minGain"><option value="-1">Sans minimum</option><option value="0">0 %</option><option value="5">5 %</option><option value="10" selected>10 %</option><option value="15">15 %</option><option value="20">20 %</option><option value="25">25 %</option><option value="30">30 %</option><option value="40">40 %</option><option value="50">50 %</option><option value="60">60 %</option><option value="75">75 %</option><option value="90">90 %</option></select></label>
+</div>
+<div class="grid"><label>Recadrage centré<select id="crop"><option value="">Aucun</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="4:5">4:5</option></select></label>
+<label>Images par seconde max.<select id="fps"><option value="0">Originale</option><option value="12">12</option><option value="15">15</option><option value="24">24</option><option value="25">25</option><option value="30">30</option><option value="48">48</option><option value="50">50</option><option value="60">60</option><option value="120">120</option></select></label></div>
+<p id="cropHint" hidden>Le recadrage coupe les bords de l’image.</p>
+<label class="split" title="Choix de la qualité par vidéo d’après les extraits">Qualité minimale<select id="threshold" aria-label="SSIM / VMAF"><option value="0">Manuelle</option><option value="90">SSIM ≥ 0.90</option><option value="91">SSIM ≥ 0.91</option><option value="92">SSIM ≥ 0.92</option><option value="93">SSIM ≥ 0.93</option><option value="94">SSIM ≥ 0.94</option><option value="95">SSIM ≥ 0.95</option><option value="96">SSIM ≥ 0.96</option><option value="97">SSIM ≥ 0.97</option><option value="98">SSIM ≥ 0.98</option><option value="99">SSIM ≥ 0.99</option><option value="180">VMAF ≥ 80</option><option value="181">VMAF ≥ 81</option><option value="182">VMAF ≥ 82</option><option value="183">VMAF ≥ 83</option><option value="184">VMAF ≥ 84</option><option value="185">VMAF ≥ 85</option><option value="186">VMAF ≥ 86</option><option value="187">VMAF ≥ 87</option><option value="188">VMAF ≥ 88</option><option value="189">VMAF ≥ 89</option><option value="190">VMAF ≥ 90</option><option value="191">VMAF ≥ 91</option><option value="192">VMAF ≥ 92</option><option value="193">VMAF ≥ 93</option><option value="194">VMAF ≥ 94</option><option value="195">VMAF ≥ 95</option><option value="196">VMAF ≥ 96</option><option value="197">VMAF ≥ 97</option><option value="198">VMAF ≥ 98</option><option value="199">VMAF ≥ 99</option></select></label>
+<div class="grid"><label>Vidéos en parallèle<select id="workers"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Threads CPU<select id="threads"><option value="0">Automatique</option><option>1</option><option>2</option><option>4</option><option>6</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></label></div>
+<label class="powerOption"><input type="checkbox" id="sleepAfter" autocomplete="off"> Mettre en veille après la conversion</label>
+<label class="powerOption"><input type="checkbox" id="shutdown" autocomplete="off"> Éteindre après la conversion</label>
+<label class="powerOption" id="decodeOption"><input type="checkbox" id="hwDecode" checked> Décodage matériel si compatible</label>
+<button type="button" class="link" id="compareDecoders">Comparer les décodeurs</button>
+<button type="button" class="link" id="compareParallel">Comparer les vitesses de conversion</button>
+<details id="expert"><summary>Options FFmpeg</summary><label><span id="extraHint" dir="ltr">-g 1–1000 · -bf 0–8 · -refs 1–16</span><input id="extra" type="text" dir="ltr" spellcheck="false" maxlength="128" placeholder="-g 120" aria-describedby="extraError"></label><p class="error" id="extraError" role="alert" hidden>Options FFmpeg invalides</p></details>
+<label id="gpuPolicyRow" hidden>Utilisation des GPU<select id="gpuPolicy"><option value="balanced">Équilibré · temps et taille</option><option value="performance">Performance · temps minimal</option><option value="storage">Stockage · taille minimale</option><option value="predict">Prédiction AMD</option><option value="matched">Taille et qualité · comparaison sur extrait</option><option value="smart">Auto · débit mesuré</option><option value="pipeline">Pipeline · VMAF</option><option value="fixed" selected>Fixe · NVENC + AMF</option></select></label>
+<small id="predictNote" hidden>FrameTuck utilise les réglages de vidéos similaires. En cas de doute, il compare trois extraits.</small>
+<small id="matchNote" hidden>FrameTuck compare trois extraits sur les deux GPU. La première conversion peut prendre plus de temps.</small>
+<label id="learnRow" hidden class="powerOption"><input id="learning" type="checkbox" checked> Apprendre des résultats sur ce PC</label>
+<div id="vmafNote" hidden>
+<label>Stratégie VMAF<select id="vmafMode"><option value="balanced">Équilibré · vérifier et corriger</option><option value="fast">Rapide · estimation seule</option><option value="full">Intégral · vérifier chaque image</option><option value="archive">Archive · jusqu’à 4 essais</option></select></label>
+<label>Calcul VMAF<select id="vmafDevice"><option value="auto">Auto</option><option value="cuda">CUDA · NVIDIA</option><option value="cpu">CPU</option></select></label>
+<p>SDR · Une image sur cinq en mode équilibré. Chaque image est vérifiée avant remplacement.</p></div>
+<p id="adaptiveNote" hidden>Le seuil SSIM est mesuré sur des extraits.</p>
+</div>
+<small id="configSummary"></small>
+<div class="note">
+<label>Après conversion<select id="replaceOriginals" autocomplete="off"><option value="copy">Conserver l’original</option><option value="backup">Remplacer avec sauvegarde</option><option value="permanent">Remplacer définitivement</option></select></label>
+<div id="backupOptions" hidden><button type="button" class="link" id="backupChoose">Choisir le dossier de sauvegarde</button>
+<button type="button" class="link" id="backupReset" hidden>Réinitialiser</button>
+<small id="backupWhere"></small>
+<label>Envoyer les sauvegardes à la corbeille<select id="expiry" autocomplete="off"><option value="0">Manuellement</option><option value="7">7 j</option><option value="15">15 j</option><option value="30">30 j</option></select></label></div>
+<div id="normalOutput"><strong>Originaux conservés</strong><p>Dossier de sortie <b id="outPath">_FrameTuck</b>.</p></div>
+<small id="diskEstimate" hidden></small><p id="replaceConflict" hidden>Choisir un remplacement annule le dossier de sortie.</p>
+<p id="replaceHelp" class="warning" hidden></p></div>
+</aside></div></main>
+<footer>
+<button id="readout" class="plain" title="Analyser des extraits de la sélection sans créer de copies">
+  <span id="sizes" dir="ltr"><b id="initialSize"></b><i class="glyph arrow"></i><b id="newSize"></b></span>
+  <span id="savingLabel"></span><small id="diskHint" hidden></small>
+</button>
+<div id="delivery"><button id="safety" class="plain"><i class="glyph protect"></i><span>Originaux conservés</span></button></div>
+<div class="info"><strong id="summary">Aucune sélection</strong><div role="status" id="status">Prêt pour l’analyse</div><small id="sensorInfo" hidden aria-live="off"></small><progress max="100" value="0" hidden></progress></div><button id="retry" hidden>Réessayer les échecs</button><button id="estimate" disabled title="Analyser des extraits de la sélection sans créer de copies">Estimer</button><button class="accent" id="start" disabled>Compresser</button><button id="pause" hidden>Pause</button><button id="stop" hidden>Arrêter</button></footer>
+<div id="studioToast" hidden></div>
+<div id="dropZone" hidden>Dépose tes vidéos ici</div>
+<dialog id="panel" aria-labelledby="heading">
+<div class="split"><h2 id="heading"></h2><button id="close" aria-label="Fermer">Fermer</button></div>
+<div id="details"></div>
+</dialog>
+</body></html>

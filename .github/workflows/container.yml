@@ -1,0 +1,28 @@
+name: Build multi-platform container
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@v3
+      - name: Build local OCI archive
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          tags: frametuck:local
+          outputs: type=oci,dest=${{ runner.temp }}/frametuck.oci.tar
+          push: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frametuck-linux-oci
+          path: ${{ runner.temp }}/frametuck.oci.tar
+          if-no-files-found: error

@@ -1,0 +1,63 @@
+{
+  "productName": "FrameTuck",
+  "version": "1.25.0",
+  "identifier": "local.squeeze.video",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "FrameTuck",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 920,
+        "minHeight": 620
+      }
+    ],
+    "security": {
+      "capabilities": [{"identifier":"drop-events","windows":["main"],"permissions":["core:event:allow-listen","core:event:allow-unlisten"]}],
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "useLocalToolsDir": true,
+    "category": "Video",
+    "license": "MIT",
+    "resources": ["LICENSE", "THIRD-PARTY-NOTICES.txt"],
+    "shortDescription": "Batch video compressor",
+    "longDescription": "Compress local video libraries, compare quality and keep the original files.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "French",
+          "English"
+        ],
+        "displayLanguageSelector": true
+      }
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "ffmpeg",
+          "zenity",
+          "libglib2.0-bin",
+          "libnotify-bin",
+          "curl"
+        ]
+      }
+    }
+  }
+}

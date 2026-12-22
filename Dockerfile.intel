@@ -1,0 +1,19 @@
+FROM docker.io/library/rust:1-slim-bookworm AS build
+WORKDIR /work
+COPY Cargo.lock Cargo.toml build.rs ./
+COPY src/ src/
+COPY cli/Cargo.toml cli/
+COPY cli/src/ cli/src/
+COPY ui/presets.js ui/
+RUN cargo build --locked --release -p frametuck
+
+FROM docker.io/library/ubuntu:26.04
+ARG INTEL_DRIVER=intel-media-va-driver
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ffmpeg "${INTEL_DRIVER}" vainfo libmfx-gen1.2 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /work/target/release/frametuck /usr/local/bin/frametuck
+ENV LIBVA_MESSAGING_LEVEL=0
+USER 1000:1000
+ENTRYPOINT ["/usr/local/bin/frametuck"]
+CMD ["--help"]

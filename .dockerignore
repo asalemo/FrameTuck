@@ -1,0 +1,12 @@
+**
+!Cargo.lock
+!Cargo.toml
+!build.rs
+!src/
+!src/**/*.rs
+!cli/
+!cli/Cargo.toml
+!cli/src/
+!cli/src/*.rs
+!ui/
+!ui/presets.js

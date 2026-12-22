@@ -1,0 +1,28 @@
+{
+  "type": "FrameTuck/1",
+  "name": "Archive 96",
+  "options": {
+    "engine": "auto",
+    "codec": "hevc",
+    "format": "mkv",
+    "quality": 21,
+    "limit": 0,
+    "speed": "thorough",
+    "target": 0,
+    "threshold": 96,
+    "minGain": 20,
+    "tracks": {
+      "audio": "all",
+      "sound": "copy",
+      "subtitles": "all"
+    },
+    "transform": {
+      "workers": 1,
+      "threads": 0,
+      "fps": 0,
+      "crop": "",
+      "decimal": true,
+      "exact": false
+    }
+  }
+}

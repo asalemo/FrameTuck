@@ -1,0 +1,18 @@
+{
+  "name": "frametuck",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node test-ui.mjs",
+    "test:formats": "cargo build --locked -p frametuck && node test-formats.mjs",
+    "test:cli": "cargo build --locked -p frametuck && node test-cli.mjs",
+    "build:cli": "node packaging/build.mjs --cli",
+    "tauri": "tauri",
+    "build": "node packaging/build.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0",
+    "playwright-core": "1.66.0"
+  },
+  "version": "1.25.0"
+}

@@ -1,0 +1,22 @@
+/target/
+/node_modules/
+/gen/
+/*.exe
+/Essai/
+/releases/
+/preview.png
+/estimates.png
+/queue.png
+/Exemple/
+/Essayer le studio.cmd
+/bin/
+*.ftprofile
+/Tester OpenSqueeze.cmd
+/portable.ini
+/FrameTuckData/
+/design-qa.md
+/docs/*.png
+/docs/*.jpg
+/docs/vision/
+/docs/parcours/
+/packaging/film/

@@ -1,0 +1,80 @@
+name: Check desktop packages
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-latest]
+    timeout-minutes: 60
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rust tools
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup component add clippy rustfmt
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libssl-dev ffmpeg zenity
+      - name: macOS dependencies
+        if: runner.os == 'macOS'
+        run: brew list ffmpeg >/dev/null || brew install ffmpeg
+      - name: Windows dependencies
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y
+      - run: npm ci
+      - run: cargo fmt --all -- --check
+      - run: node packaging/notices.mjs
+      - run: cargo clippy --locked --all-targets --features smoke -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo clippy --locked -p frametuck --all-targets -- -D warnings
+      - run: npm run build:cli
+      - name: Headless CLI with real FFmpeg
+        shell: bash
+        env:
+          TEST_WATCH: '1'
+        run: |
+          cli=target/release/frametuck
+          if [[ "$RUNNER_OS" == Windows ]]; then cli="$cli.exe"; fi
+          node test-cli.mjs "$cli"
+          if [[ "$RUNNER_OS" == Windows ]]; then node test-formats.mjs "$cli"; fi
+      - name: Verify the CPU container on Linux
+        if: runner.os == 'Linux'
+        run: |
+          docker build -t frametuck-local .
+          docker run --rm --network none frametuck-local check --json
+      - run: npm test
+        env:
+          BROWSER_CHANNEL: chrome
+      - run: npm run build
+      - name: Test release dependencies
+        shell: bash
+        run: ./target/release/squeeze-video --check
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: desktop-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            THIRD-PARTY-NOTICES.txt
+            CLI.md
+            LICENSE
+            target/release/frametuck
+            target/release/frametuck.exe
+            target/release/bundle/nsis/*.exe
+            target/release/bundle/deb/*.deb
+            target/release/bundle/dmg/*.dmg
+

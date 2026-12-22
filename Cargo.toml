@@ -1,0 +1,49 @@
+[workspace]
+members = ["cli"]
+default-members = ["."]
+resolver = "3"
+
+[lib]
+name = "frametuck_core"
+
+[[bin]]
+name = "squeeze-video"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[package]
+name = "squeeze-video"
+version = "1.25.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "Local batch video compression and quality comparison"
+authors = ["FrameTuck contributors"]
+
+[dependencies]
+rusqlite = {version="0.37",features= ["bundled"],optional=true}
+semver = { version = "1", optional = true }
+same-file = "1"
+sha2 = "0.11"
+serde = { version = "1", features = ["derive"] }
+base64 = "0.21"
+tauri = { version = "2", optional = true , features = [] }
+serde_json = "1"
+tempfile = "3"
+walkdir = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { optional = true, version = "0.62", features = ["Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_Globalization", "Win32_System_Com", "Win32_Foundation"] }
+windows-core = { version = "0.62", optional = true }
+
+[build-dependencies]
+tauri-build = { version = "2", optional = true , features = [] }
+
+[features]
+desktop = ["dep:rusqlite", "dep:tauri", "dep:tauri-build", "dep:semver", "dep:windows", "dep:windows-core"]
+smoke = ["desktop"]
+default = ["custom-protocol"]
+custom-protocol = ["desktop", "tauri/custom-protocol"]
+
+[profile.dev]
+debug = 0
