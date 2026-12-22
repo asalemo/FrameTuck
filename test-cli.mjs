@@ -1,13 +1,14 @@
 // Isolated end-to-end contract. Pass a release binary as the first argument if needed.
 import assert from 'node:assert/strict'
 import {spawn,spawnSync} from 'node:child_process'
-import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs'
+import {copyFileSync,existsSync,mkdirSync,mkdtempSync,realpathSync,symlinkSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {dirname,join,resolve} from 'node:path'
 import {createInterface} from 'node:readline'
 
 const exe=resolve(process.argv[2]||('target/debug/frametuck'+(process.platform==='win32'?'.exe':'')))
-const dir=mkdtempSync(join(tmpdir(),'frametuck cli '))
+// On macOS /var is a symlink. Start in the physical test directory.
+const dir=mkdtempSync(join(realpathSync.native(tmpdir()),'frametuck cli '))
 const src=join(dir,'Été 01.mkv')
 const out=join(dir,'copies')
 const run=(code,...args)=>{
@@ -125,6 +126,13 @@ try {
   assert.equal(restored.restored,src)
   assert.ok(existsSync(restored.retained))
   assert.deepEqual(readFileSync(src),original)
+  if(process.platform!=='win32'){
+    const alias=join(dir,'redirect')
+    symlinkSync(out,alias,'dir')
+    const rejected=run(1,'compress',src,'--gpu','cpu','--output',join(alias,'missing'))
+    assert.equal(rejected.error,'Destination redirigée')
+    assert.ok(!existsSync(join(out,'missing')))
+  }
   if(spawnSync('ffmpeg',['-hide_banner','-filters'],{encoding:'utf8',windowsHide:true}).stdout?.match(/\blibvmaf\b/)){
     const vm=['--gpu','cpu','--codec','h264','--min-gain','-1','--threads','2','--min-vmaf','80','--vmaf-device','cpu','--no-learning']
     for(const mode of ['fast','balanced','archive','full']){
