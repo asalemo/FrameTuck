@@ -232,7 +232,13 @@ fn tool(name: &str) -> Command {
     }
     // GUI launches on macOS do not always inherit the interactive shell PATH.
     #[cfg(target_os = "macos")]
-    for base in ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"] {
+    for base in [
+        "/opt/homebrew/opt/ffmpeg-full/bin",
+        "/usr/local/opt/ffmpeg-full/bin",
+        "/opt/homebrew/bin",
+        "/usr/local/bin",
+        "/opt/local/bin",
+    ] {
         let path = Path::new(base).join(name);
         if path.is_file() {
             return cmd(&path.to_string_lossy());
