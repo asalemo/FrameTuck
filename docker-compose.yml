@@ -1,0 +1,20 @@
+# FrameTuck for Synology Container Manager. Run one task, then exit.
+services:
+  frametuck:
+    image: ghcr.io/asalemo/frametuck:1.27.0
+    user: "1000:1000" # Replace with the NAS account's UID:GID.
+    restart: "no"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.0
+    mem_limit: 1g
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=256m,mode=1777
+    volumes:
+      - ./input:/in:ro
+      - ./output:/out:rw
+    command: ["scan", "/in", "--json"]
+    # To convert, replace the command above with the line below.
+    # command: ["compress", "/in", "--output", "/out", "--eco", "--gpu", "cpu", "--codec", "hevc", "--format", "mp4", "--quality", "27", "--min-gain", "10", "--json"]

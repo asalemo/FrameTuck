@@ -6,7 +6,7 @@
 
 **Compress a folder of videos without guessing which files are worth converting.**
 
-[Download 1.26.0](https://github.com/asalemo/FrameTuck/releases/tag/v1.26.0) · [Getting started](docs/START-HERE.md) · [Command line](docs/CLI.md) · [Français](docs/README.fr.md)
+[Download 1.27.0](https://github.com/asalemo/FrameTuck/releases/tag/v1.27.0) · [Getting started](docs/START-HERE.md) · [Command line](docs/CLI.md) · [Français](docs/README.fr.md)
 
 I started FrameTuck because my video library was filling up my server. Re-encoding every file took hours, and some copies barely saved any space. I wanted to compare settings on a few scenes, set a minimum saving and leave the rest of the folder alone.
 
@@ -18,13 +18,13 @@ FrameTuck runs FFmpeg on your computer. Drop in a file or a folder, choose wheth
 
 ## Choose a download
 
-[Checksums for 1.26.0](docs/SHA256SUMS-1.26.0.txt) · [Build provenance](SECURITY.md)
+[Checksums for 1.27.0](https://github.com/asalemo/FrameTuck/releases/tag/v1.27.0) · [Build provenance](SECURITY.md)
 
 | Platform | Desktop | For scripts |
 | --- | --- | --- |
-| Windows x64 | [Setup](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Windows-x64-Setup.exe) or [portable ZIP](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Windows-x64-Portable.zip) | [CLI ZIP](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Windows-x64-CLI.zip) |
-| Linux x64 (Ubuntu 24.04) | [Debian package](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Linux-x64.deb) | [CLI tar.gz](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-Linux-x64-CLI.tar.gz) |
-| macOS (Apple Silicon) | [Disk image](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-macOS-arm64.dmg) | [CLI tar.gz](https://github.com/asalemo/FrameTuck/releases/download/v1.26.0/FrameTuck-1.26.0-macOS-arm64-CLI.tar.gz) |
+| Windows x64 | [Setup](https://github.com/asalemo/FrameTuck/releases/download/v1.27.0/FrameTuck-1.27.0-Windows-x64-Setup.exe) or [portable ZIP](https://github.com/asalemo/FrameTuck/releases/download/v1.27.0/FrameTuck-1.27.0-Windows-x64-Portable.zip) | [CLI ZIP](https://github.com/asalemo/FrameTuck/releases/download/v1.27.0/FrameTuck-1.27.0-Windows-x64-CLI.zip) |
+| Linux x64 (Ubuntu 24.04) | [Debian package](https://github.com/asalemo/FrameTuck/releases/download/v1.27.0/FrameTuck-1.27.0-Linux-x64.deb) | [CLI tar.gz](https://github.com/asalemo/FrameTuck/releases/download/v1.27.0/FrameTuck-1.27.0-Linux-x64-CLI.tar.gz) |
+| macOS (Apple Silicon) | [Disk image](https://github.com/asalemo/FrameTuck/releases/download/v1.27.0/FrameTuck-1.27.0-macOS-arm64.dmg) | [CLI tar.gz](https://github.com/asalemo/FrameTuck/releases/download/v1.27.0/FrameTuck-1.27.0-macOS-arm64-CLI.tar.gz) |
 
 With FrameTuck 1.26 or later, the desktop app downloads and verifies FFmpeg and FFprobe from GitHub on first launch if it cannot find both tools. For the CLI or earlier releases, install [FFmpeg and FFprobe](https://ffmpeg.org/download.html). Windows also needs WebView2. On macOS, use `brew install ffmpeg-full` for AV1 support. These builds have no publisher signature or Apple notarization. See the [installation guide](docs/START-HERE.md) for requirements and checksums.
 
@@ -35,6 +35,16 @@ With FrameTuck 1.26 or later, the desktop app downloads and verifies FFmpeg and 
 3. Convert the sample, then check playback, audio and subtitles. Copies go into `_FrameTuck`. Only expand to the full folder once the results look right.
 
 With NVIDIA and AMD together, constant-quality mode can estimate file size and SSIM separately for each encoder. FrameTuck uses local measurements from similar videos or compares three short samples. A score closer to 1 means the sampled frames look more like the reference. A brief sample can miss a difficult scene.
+
+## Docker and Synology
+
+[Synology Container Manager setup](docs/SYNOLOGY.md) · [Guide en français](docs/SYNOLOGY.fr.md) · [Compose example](docker-compose.yml)
+
+The Docker image includes FFmpeg and FFprobe for Linux AMD64 and ARM64. Start with a read-only scan. The example runs once and exits. For offline installation, import the matching Docker archive from the release.
+
+```sh
+docker run --rm --network none ghcr.io/asalemo/frametuck:1.27.0 check --json
+```
 
 ## Hardware and home servers
 

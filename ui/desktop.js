@@ -250,7 +250,7 @@ function setupDesktop(){
     goPreview:()=>inspectFrame(selected()[0].video),
     goStats:showStats,goProfiles:manageProfiles,
     about:()=>{
-      panel('FrameTuck 1.26.0')
+      panel('FrameTuck 1.27.0')
       element('p','© 2026 FrameTuck contributors · MIT')
       element('p',t('Historique local')+' · '+t('Sauvegardes'))
       element('small','FFmpeg / FFprobe · ffmpeg.org')

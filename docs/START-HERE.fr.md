@@ -1,4 +1,4 @@
-# FrameTuck 1.26.0 · Windows x64
+# FrameTuck 1.27.0 · Windows x64
 
 **Depuis la version 1.26**, au premier démarrage, FrameTuck recherche FFmpeg et FFprobe sur votre ordinateur. Si les deux outils ne sont pas disponibles ensemble, l’application télécharge une archive depuis GitHub, vérifie son empreinte SHA-256 et teste les deux programmes. Ils restent dans le dossier de données de FrameTuck, ou dans `FrameTuckData/engine` en mode portable. Vos vidéos restent sur votre ordinateur. En cas d’échec, réessayez ou sélectionnez un dossier contenant les deux outils. La ligne de commande nécessite toujours une installation séparée ou l’option `--ffmpeg-dir`.
 
@@ -16,7 +16,7 @@ En double GPU avec VMAF, **Auto · débit mesuré** démarre avec un travail par
 
 La case CPU · NVIDIA affiche les capteurs disponibles, dont la puissance instantanée de la carte entière. Le studio peut suspendre les nouveaux départs des tâches secondaires entre fichiers en cas de forte charge (CPU Windows/Linux, NVIDIA si nvidia-smi est présent). Le premier travailleur continue. Manuel et Planifié ne régulent pas la charge. L’historique indique le débit moyen par encodeur.
 
-## Prendre en main la 1.26.0
+## Prendre en main la 1.27.0
 
 Ouvrez quelques vidéos et laissez le remplacement désactivé. Dans **Paramètres de conversion**, choisissez un objectif. Archivage, Économique et Espace disque proposent respectivement VMAF 96, 92 et 90 sur des extraits avec un moteur compatible. Ces scores ne garantissent pas la qualité de chaque scène. Compatibilité et Partage utilisent les profils mobile et 20 Mo.
 

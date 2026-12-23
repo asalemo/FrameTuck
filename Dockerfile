@@ -8,6 +8,9 @@ COPY ui/presets.js ui/
 RUN cargo build --jobs 2 --locked --release -p frametuck
 
 FROM docker.io/library/debian:trixie-slim
+LABEL org.opencontainers.image.source="https://github.com/asalemo/FrameTuck"
+LABEL org.opencontainers.image.title="FrameTuck"
+LABEL org.opencontainers.image.description="Local batch video compression with FFmpeg for NAS and Linux servers"
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /work/target/release/frametuck /usr/local/bin/frametuck

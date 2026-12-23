@@ -1,33 +1,58 @@
-name: Build multi-platform container
+name: Test NAS images
 on:
+  workflow_call:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['Dockerfile', '.dockerignore', 'Cargo.*', 'src/**', 'cli/**', '.github/workflows/container.yml']
   pull_request:
-    paths: ['Dockerfile', '.dockerignore', 'Cargo.*', 'src/**', 'cli/**', '.github/workflows/container.yml']
+    paths: ['Dockerfile', 'docker-compose.yml', '.dockerignore', 'Cargo.*', 'src/**', 'cli/**', '.github/workflows/container.yml']
 permissions:
   contents: read
 jobs:
-  archive:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-24.04}
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      ARCH: ${{ matrix.arch }}
+      IMAGE: ghcr.io/asalemo/frametuck
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/setup-qemu-action@v3
         with:
-          platforms: arm64
-      - uses: docker/setup-buildx-action@v3
-      - name: Build local OCI archive
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          tags: frametuck:local
-          outputs: type=oci,dest=${{ runner.temp }}/frametuck.oci.tar
-          push: false
+          persist-credentials: false
+      - name: Build native CLI with FFmpeg
+        run: |
+          version=$(jq -r .version package.json)
+          tag="$IMAGE:$version"
+          test "$(docker compose config --images)" = "$tag"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.version=$version" -t "$tag" .
+          test "$(docker image inspect "$tag" --format '{{.Architecture}}')" = "$ARCH"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Scan and convert with read-only input
+        run: |
+          mkdir input output
+          sudo chown 1000:1000 output
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/input:/in" --entrypoint ffmpeg "$TAG" -loglevel error -f lavfi -i testsrc2=size=640x360:rate=25 -t 4 -c:v libx264 -crf 12 /in/sample.mp4
+          sha256sum input/sample.mp4 > before.txt
+          docker compose run --rm frametuck check --json | jq -e --arg v "$VERSION" '.version == $v and .status == "ok"'
+          docker compose run --rm frametuck
+          docker compose run --rm frametuck compress /in --output /out --eco --gpu cpu --codec hevc --format mp4 --quality 27 --min-gain 10 --json
+          sha256sum -c before.txt
+          file=$(find output -type f -name '*.mp4' -print -quit)
+          test -s "$file"
+          docker compose run --rm --entrypoint ffprobe frametuck -v error -show_entries stream=codec_name -of csv=p=0 "/out/${file#output/}" | grep -w hevc
+      - name: Export tested Docker image
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: docker save "$TAG" | gzip -1 > "FrameTuck-$VERSION-linux-$ARCH.docker.tar.gz"
       - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
         with:
-          name: frametuck-linux-oci
-          path: ${{ runner.temp }}/frametuck.oci.tar
+          name: nas-${{ matrix.arch }}
+          path: '*.docker.tar.gz'
+          compression-level: 0
           if-no-files-found: error
+          retention-days: 7

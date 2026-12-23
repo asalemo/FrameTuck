@@ -19,9 +19,14 @@ for runner, platform, ext in [("Linux", "Linux-x64", "deb"), ("macOS", "macOS-ar
     files[name] = runner + "/target/" + name
     files[f"{prefix}-{platform}.{ext}"] = f"{runner}/target/release/bundle/{ext}/*.{ext}"
 
-lines = []
+for arch in ("amd64", "arm64"):
+    name = f"{prefix}-linux-{arch}.docker.tar.gz"
+    files[name] = f"nas-{arch}/{name}"
+
+shutil.copyfile("docker-compose.yml", out / "docker-compose.yml")
+lines = [hashlib.sha256((out / "docker-compose.yml").read_bytes()).hexdigest() + "  docker-compose.yml"]
 for name, pattern in files.items():
-    source, = Path("builds").glob("desktop-" + pattern)
+    source, = Path("builds").glob(pattern if pattern.startswith("nas-") else "desktop-" + pattern)
     if not source.is_file() or source.is_symlink() or not source.stat().st_size:
         raise SystemExit(f"Invalid artifact: {source}")
     copy = shutil.copyfile(source, out / name)
@@ -30,7 +35,7 @@ for name, pattern in files.items():
 notes = Path("CHANGELOG.md").read_text().split("## " + version + "\n", 1)[1].split("\n## ", 1)[0]
 Path("notes.md").write_text(notes.strip() + """
 
-[Installation and checksums](https://github.com/asalemo/FrameTuck/blob/main/docs/START-HERE.md) · [Verify provenance](https://github.com/asalemo/FrameTuck/blob/main/SECURITY.md)
+[Synology setup](https://github.com/asalemo/FrameTuck/blob/main/docs/SYNOLOGY.md) · [Installation and checksums](https://github.com/asalemo/FrameTuck/blob/main/docs/START-HERE.md) · [Verify provenance](https://github.com/asalemo/FrameTuck/blob/main/SECURITY.md)
 
 Windows x64, Linux x64 (Ubuntu 24.04) and Apple Silicon. Choose Setup or Portable for Windows. CLI packages require FFmpeg and FFprobe. No publisher certificates or Apple notarization.
 """)

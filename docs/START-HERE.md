@@ -1,6 +1,6 @@
 # Getting started with FrameTuck
 
-[Français](START-HERE.fr.md) · [Downloads and SHA-256 checksums](https://github.com/asalemo/FrameTuck/releases/tag/v1.26.0)
+[Français](START-HERE.fr.md) · [Downloads and SHA-256 checksums](https://github.com/asalemo/FrameTuck/releases/tag/v1.27.0)
 
 ## First launch in 1.26 and later
 
@@ -14,7 +14,7 @@ Offline, or if setup fails, retry or select a trusted folder containing both pro
 
 **Finish any active conversion and close FrameTuck before updating.** An installer can close a running instance. Keep the queue and backup folders until you have checked your output.
 
-Download the package for your operating system and compare its SHA-256 digest with the matching line in `SHA256SUMS-1.26.0.txt`. Use `Get-FileHash` in PowerShell, `sha256sum` on Linux or `shasum -a 256` on macOS. Packages are built without a publisher certificate. The macOS build has not been notarized. Follow your system's security policy if it blocks an application.
+Download the package for your operating system and compare its SHA-256 digest with the matching line in `SHA256SUMS-1.27.0.txt`. Use `Get-FileHash` in PowerShell, `sha256sum` on Linux or `shasum -a 256` on macOS. Packages are built without a publisher certificate. The macOS build has not been notarized. Follow your system's security policy if it blocks an application.
 
 ### Windows x64
 
@@ -27,7 +27,7 @@ Portable mode is optional. Close the app and rename `portable.ini.example` to `p
 The package is built on Ubuntu 24.04. Install the local file with apt so it can resolve FFmpeg, WebKitGTK and desktop dependencies.
 
 ```sh
-sudo apt install ./FrameTuck-1.26.0-Linux-x64.deb
+sudo apt install ./FrameTuck-1.27.0-Linux-x64.deb
 ```
 
 For servers, use the separate CLI archive or the [container guide](nas.md). The desktop package requires a graphical session.

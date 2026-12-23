@@ -1,4 +1,6 @@
-# FrameTuck 1.25.1 · Linux, Raspberry Pi et NAS
+# FrameTuck 1.27.0 · Linux, Raspberry Pi et NAS
+
+[Synology DSM](SYNOLOGY.fr.md) · [Docker Compose](../docker-compose.yml)
 
 ## Choisir un moteur
 
@@ -14,8 +16,8 @@ Exécutez `frametuck check --probe --json` sur la machine de conversion. Le test
 Construisez sur l’hôte Linux depuis la racine du code source. Le même Dockerfile cible les processeurs ARM64 et x86-64. La commande suivante utilise l’architecture native.
 
 ```sh
-docker build -t frametuck:1.25.1 .
-docker run --network none --rm frametuck:1.25.1 check --json
+docker build -t frametuck:1.27.0 .
+docker run --network none --rm frametuck:1.27.0 check --json
 ```
 
 Exemple Raspberry Pi 4. Adaptez les deux répertoires et le périphérique d’encodage aux chemins de l’hôte. Vérifiez les permissions. Le montage des sources est en lecture seule. La sortie doit être accessible en écriture à l’utilisateur du conteneur.
@@ -25,7 +27,7 @@ mkdir -p "$HOME/frametuck-out"
 docker run --rm --network none --cpus=1.5 --memory=1g \
   --user "$(id -u):$(id -g)" \
   -v "$HOME/videos:/in:ro" -v "$HOME/frametuck-out:/out" \
-  frametuck:1.25.1 compress /in --output /out --eco --codec hevc \
+  frametuck:1.27.0 compress /in --output /out --eco --codec hevc \
   --gpu cpu --quality 27 --min-gain 10 --format mp4 --json
 ```
 
@@ -39,7 +41,7 @@ docker buildx build --platform linux/amd64,linux/arm64 --output type=oci,dest=fr
 
 ## Conversion distante depuis le studio
 
-Utilisez une machine Linux de confiance avec OpenSSH et la CLI 1.25.1 dans le PATH de session non interactive ou ~/.local/bin/frametuck. Configurez un alias OpenSSH sur le poste du studio. Vérifiez d’abord l’identité du serveur et l’authentification sans interaction depuis ce poste.
+Utilisez une machine Linux de confiance avec OpenSSH et la CLI 1.27.0 dans le PATH de session non interactive ou ~/.local/bin/frametuck. Configurez un alias OpenSSH sur le poste du studio. Vérifiez d’abord l’identité du serveur et l’authentification sans interaction depuis ce poste.
 
 ```sh
 ssh -o BatchMode=yes -o StrictHostKeyChecking=yes pi 'frametuck check --json'

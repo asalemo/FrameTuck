@@ -2,6 +2,12 @@
 
 [Detailed release history in French](docs/CHANGELOG.fr.md)
 
+## 1.27.0
+
+- Run the FrameTuck CLI with FFmpeg on Linux AMD64 or ARM64. Each Docker image is tested with a synthetic H.264 clip and a CPU HEVC conversion.
+- Import the matching Docker archive or use the multi-platform registry image. Synology Container Manager instructions are available in English and French.
+- The Compose example scans a read-only input directory by default and exits. Conversion requires a separate writable output directory.
+
 ## 1.26.0
 
 - Desktop setup now checks for FFmpeg and FFprobe, downloads missing tools from GitHub and verifies the archive before installation. You can retry or choose a local folder if setup fails.

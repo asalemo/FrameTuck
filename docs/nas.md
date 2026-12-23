@@ -1,5 +1,7 @@
 # Linux servers, Raspberry Pi and NAS
 
+[Synology DSM](SYNOLOGY.md) · [Docker Compose](../docker-compose.yml)
+
 [Français](nas.fr.md) · [CLI reference](CLI.md)
 
 Use the Linux x64 CLI on compatible x86-64 hosts. For ARM64, build the image on the target or use Buildx. Check the CPU architecture and container support of your NAS first. A working hardware decoder does not imply a hardware encoder is available.
@@ -9,13 +11,13 @@ Use the Linux x64 CLI on compatible x86-64 hosts. For ARM64, build the image on 
 Run from the source directory. Use a small test folder. The source mount is read-only and the output mount must be writable by your account.
 
 ```sh
-docker build -t frametuck:1.25.1 .
-docker run --network none --rm frametuck:1.25.1 check --json
+docker build -t frametuck:1.27.0 .
+docker run --network none --rm frametuck:1.27.0 check --json
 mkdir -p "$HOME/frametuck-out"
 docker run --rm --network none --cpus=1.5 --memory=1g \
   --user "$(id -u):$(id -g)" \
   -v "$HOME/videos:/in:ro" -v "$HOME/frametuck-out:/out" \
-  frametuck:1.25.1 compress /in --output /out --eco --codec hevc \
+  frametuck:1.27.0 compress /in --output /out --eco --codec hevc \
   --gpu cpu --quality 27 --min-gain 10 --format mp4 --json
 ```
 
